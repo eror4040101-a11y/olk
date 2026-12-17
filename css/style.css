@@ -207,7 +207,8 @@ select {
 .back { display: inline-flex; align-items: center; gap: 4px; margin: 22px 0 16px; font-weight: 700; text-decoration: none; color: var(--ink-2); }
 .back:hover { color: var(--accent); }
 .apt { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; align-items: start; padding-bottom: 64px; }
-.gallery { display: flex; flex-direction: column; gap: 10px; }
+.apt-main, .apt-side { min-width: 0; }
+.gallery { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .g-main { position: relative; border-radius: var(--r); overflow: hidden; background: var(--line-2); }
 .g-main img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; cursor: zoom-in; }
 .g-nav {
@@ -395,7 +396,7 @@ select {
    Адаптив
    ===================================================================== */
 @media (max-width: 960px) {
-  .apt { grid-template-columns: 1fr; gap: 0; }
+  .apt { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .apt-side { position: static; margin-top: 30px; }
   .filters { grid-template-columns: 1fr 1fr; }
 }
