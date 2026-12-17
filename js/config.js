@@ -7,15 +7,15 @@
 
 export const CONFIG = {
   // Supabase → Project Settings → API (Data API): Project URL
-  SUPABASE_URL: '',
+  SUPABASE_URL: 'https://mtwisnsokhlkgulxxkwq.supabase.co',
 
   // Supabase → Project Settings → API Keys: publishable key (або anon public).
   // НІКОЛИ не вставляйте сюди secret / service_role ключ!
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_ANON_KEY: 'sb_publishable_mHSU0qlfrcaodJ-DCfKf2w__XwKrRBc',
 
   // Email користувача-адміна, створеного в Supabase (Authentication → Users).
   // Власник вводить лише пароль, email підставляється звідси.
-  ADMIN_EMAIL: '',
+  ADMIN_EMAIL: 'eror4040101@gmail.com',
 
   // Скільки разів натиснути на лого, щоб відкрити вхід в адмінку.
   LOGO_TAPS: 5,
