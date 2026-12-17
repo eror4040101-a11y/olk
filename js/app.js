@@ -248,7 +248,9 @@ async function renderApartment(id) {
   document.title = `${a.title} — ${s.site_name}`;
 
   const place = [a.district, a.address].filter(Boolean).join(', ') || s.city;
-  const mapQuery = [s.city, a.address].filter(Boolean).join(', ');
+  // Якщо в адресі вже є місто («м. Львів, ...»), місто з налаштувань не додаємо.
+  const hasCity = /(^|,\s*)(м\.|місто\s)/i.test(a.address);
+  const mapQuery = (hasCity ? [a.address] : [s.city, a.address]).filter(Boolean).join(', ');
   const facts = [
     [ICONS.door, a.rooms === 0 ? 'Студія' : `${a.rooms} ${plural(a.rooms, ['кімната', 'кімнати', 'кімнат'])}`],
     [ICONS.users, `до ${a.guests} ${plural(a.guests, ['гостя', 'гостей', 'гостей'])}`],
