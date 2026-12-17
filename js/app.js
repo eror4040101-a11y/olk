@@ -1,0 +1,500 @@
+import { store } from './store.js';
+import {
+  $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
+  nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
+} from './utils.js';
+import { initAdmin, openAdminEntry } from './admin.js';
+
+const state = {
+  settings: null,
+  apartments: [],
+  isAdmin: false,
+  filters: { district: '', rooms: '', maxPrice: '', sort: 'default' },
+};
+
+const app = $('#app');
+
+// ---------------------------------------------------------------------
+//  Завантаження і загальні елементи
+// ---------------------------------------------------------------------
+async function load() {
+  state.isAdmin = await store.isAdmin().catch(() => false);
+  [state.settings, state.apartments] = await Promise.all([
+    store.getSettings(),
+    store.listApartments({ all: state.isAdmin }),
+  ]);
+}
+
+/** Перечитати дані й перемалювати сторінку (викликає адмінка після змін). */
+export async function reload() {
+  await load();
+  applySettings();
+  render();
+}
+
+function applySettings() {
+  const s = state.settings;
+  document.documentElement.style.setProperty('--accent', isHexColor(s.accent) ? s.accent : '#c2410c');
+
+  const logo = safeUrl(s.logo_url);
+  $('#logo-mark').innerHTML = logo
+    ? `<img src="${esc(logo)}" alt="">`
+    : `<span class="logo-letter">${esc((s.site_name || 'П').trim().charAt(0).toUpperCase())}</span>`;
+  $('#logo-text').textContent = s.site_name;
+
+  $('#top-actions').innerHTML = `
+    ${s.phone ? `<a class="top-phone" href="${telHref(s.phone)}">${ICONS.phone}<span>${esc(s.phone)}</span></a>` : ''}
+    ${state.isAdmin ? `<button class="btn sm admin-btn" id="open-admin" type="button">${ICONS.gear}<span>Адмінка</span></button>` : ''}`;
+  $('#open-admin')?.addEventListener('click', openAdminEntry);
+
+  const year = new Date().getFullYear();
+  $('#footer').innerHTML = `
+    <div class="wrap footer-in">
+      <div class="footer-about">
+        <b>${esc(s.site_name)}</b>
+        ${s.city ? `<p class="muted">${esc(s.city)}</p>` : ''}
+        ${s.about ? `<p class="muted pre">${esc(s.about)}</p>` : ''}
+      </div>
+      <div class="footer-contacts">${contactButtons(s)}</div>
+    </div>
+    <div class="wrap footer-bottom muted">© ${year} ${esc(s.site_name)}</div>`;
+}
+
+function contactButtons(s, big = false) {
+  const cls = big ? 'btn' : 'btn sm';
+  return [
+    s.phone && `<a class="${cls} primary" href="${telHref(s.phone)}">${ICONS.phone}<span>Подзвонити</span></a>`,
+    s.telegram && `<a class="${cls}" href="${tgHref(s.telegram)}" target="_blank" rel="noopener">${ICONS.tg}<span>Telegram</span></a>`,
+    s.viber && `<a class="${cls}" href="${viberHref(s.viber)}">${ICONS.viber}<span>Viber</span></a>`,
+  ].filter(Boolean).join('');
+}
+
+// ---------------------------------------------------------------------
+//  Маршрути: #/  — каталог,  #/a/<id> — квартира
+// ---------------------------------------------------------------------
+function currentAptId() {
+  const m = location.hash.match(/^#\/a\/([\w-]+)/);
+  return m ? m[1] : null;
+}
+
+function render() {
+  const id = currentAptId();
+  if (id) renderApartment(id);
+  else renderCatalog();
+  renderMobileBar(id);
+}
+
+// ---------------------------------------------------------------------
+//  Каталог
+// ---------------------------------------------------------------------
+function renderCatalog() {
+  const s = state.settings;
+  const f = state.filters;
+  document.title = s.city ? `${s.site_name} — ${s.city}` : s.site_name;
+
+  const districts = [...new Set(state.apartments.map((a) => a.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk'));
+  if (f.district && !districts.includes(f.district)) f.district = '';
+
+  app.innerHTML = `
+    <section class="hero">
+      <div class="hero-text">
+        ${s.city ? `<p class="eyebrow">${ICONS.pin}<span>${esc(s.city)}</span></p>` : ''}
+        <h1>${esc(s.site_name)}</h1>
+        ${s.tagline ? `<p class="lead">${esc(s.tagline)}</p>` : ''}
+      </div>
+      <div class="hero-actions">${contactButtons(s, true)}</div>
+    </section>
+
+    <section class="filters" aria-label="Фільтри">
+      <label class="field">
+        <span>Район</span>
+        <select id="f-district">
+          <option value="">Усі райони</option>
+          ${districts.map((d) => `<option value="${esc(d)}" ${d === f.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+        </select>
+      </label>
+      <div class="field">
+        <span>Кімнати</span>
+        <div class="chips" id="f-rooms">
+          ${[['', 'Усі'], ['1', '1'], ['2', '2'], ['3', '3+']]
+            .map(([v, l]) => `<button type="button" class="chip ${f.rooms === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}
+        </div>
+      </div>
+      <label class="field">
+        <span>Ціна до, грн/доба</span>
+        <input id="f-price" type="number" inputmode="numeric" min="0" step="50" placeholder="Будь-яка" value="${esc(f.maxPrice)}">
+      </label>
+      <label class="field">
+        <span>Сортування</span>
+        <select id="f-sort">
+          <option value="default" ${f.sort === 'default' ? 'selected' : ''}>Рекомендовані</option>
+          <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Спочатку дешевші</option>
+          <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Спочатку дорожчі</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="results-head">
+      <p id="count" class="muted"></p>
+      <button class="link" id="f-reset" type="button" hidden>Скинути фільтри</button>
+    </div>
+    <div class="grid" id="grid"></div>`;
+
+  $('#f-district').addEventListener('change', (e) => { f.district = e.target.value; renderGrid(); });
+  $('#f-sort').addEventListener('change', (e) => { f.sort = e.target.value; renderGrid(); });
+  $('#f-price').addEventListener('input', (e) => { f.maxPrice = e.target.value; renderGrid(); });
+  $('#f-rooms').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    f.rooms = b.dataset.v;
+    $$('.chip', $('#f-rooms')).forEach((c) => c.classList.toggle('on', c === b));
+    renderGrid();
+  });
+  $('#f-reset').addEventListener('click', () => {
+    state.filters = { district: '', rooms: '', maxPrice: '', sort: 'default' };
+    renderCatalog();
+  });
+  renderGrid();
+}
+
+function filteredApartments() {
+  const f = state.filters;
+  const max = Number(f.maxPrice) || 0;
+  const list = state.apartments.filter((a) => {
+    if (f.district && a.district !== f.district) return false;
+    if (f.rooms === '1' && a.rooms > 1) return false;
+    if (f.rooms === '2' && a.rooms !== 2) return false;
+    if (f.rooms === '3' && a.rooms < 3) return false;
+    if (max && a.price > max) return false;
+    return true;
+  });
+  if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+  if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+  return list;
+}
+
+function renderGrid() {
+  const f = state.filters;
+  const list = filteredApartments();
+  const active = !!(f.district || f.rooms || f.maxPrice);
+  $('#f-reset').hidden = !active;
+  $('#count').textContent = `${list.length} ${plural(list.length, ['квартира', 'квартири', 'квартир'])}`;
+
+  if (!state.apartments.length) {
+    $('#grid').innerHTML = `<div class="empty">${ICONS.home}<p><b>Квартир поки немає</b></p>
+      <p class="muted">${state.isAdmin ? 'Додайте першу квартиру в адмінці.' : 'Зазирніть трохи пізніше або зателефонуйте нам.'}</p></div>`;
+    return;
+  }
+  if (!list.length) {
+    $('#grid').innerHTML = `<div class="empty">${ICONS.home}<p><b>За цими фільтрами нічого не знайдено</b></p>
+      <p class="muted">Спробуйте змінити район, ціну або кількість кімнат.</p></div>`;
+    return;
+  }
+  $('#grid').innerHTML = list.map(cardHtml).join('');
+}
+
+function cardHtml(a) {
+  const photo = safeUrl(a.photos[0]);
+  return `
+    <a class="card" href="#/a/${esc(a.id)}">
+      <div class="card-media">
+        ${photo ? `<img src="${esc(photo)}" alt="${esc(a.title)}" loading="lazy">` : placeholder()}
+        <span class="badge">${roomsLabel(a.rooms)}</span>
+        ${a.photos.length > 1 ? `<span class="badge right">${a.photos.length} фото</span>` : ''}
+        ${!a.published ? '<span class="badge warn">Приховано</span>' : ''}
+      </div>
+      <div class="card-body">
+        <h3>${esc(a.title)}</h3>
+        <p class="muted card-meta">${ICONS.pin}<span>${esc(a.district || a.address || state.settings.city || '—')}</span></p>
+        <div class="card-foot">
+          <p class="price"><b>${fmtPrice(a.price)}</b><span>/ доба</span></p>
+          <span class="muted small">до ${a.guests} ${plural(a.guests, ['гостя', 'гостей', 'гостей'])}</span>
+        </div>
+      </div>
+    </a>`;
+}
+
+// ---------------------------------------------------------------------
+//  Сторінка квартири
+// ---------------------------------------------------------------------
+async function renderApartment(id) {
+  let a = state.apartments.find((x) => x.id === id);
+  if (!a) a = await store.getApartment(id).catch(() => null);
+  if (currentAptId() !== id) return; // користувач уже пішов з цієї сторінки
+  const s = state.settings;
+
+  if (!a) {
+    document.title = s.site_name;
+    app.innerHTML = `<div class="empty page-empty">${ICONS.home}<p><b>Квартиру не знайдено</b></p>
+      <p class="muted">Можливо, її вже зняли з оренди.</p><a class="btn primary" href="#/">До всіх квартир</a></div>`;
+    return;
+  }
+  document.title = `${a.title} — ${s.site_name}`;
+
+  const facts = [
+    [ICONS.door, 'Кімнати', a.rooms === 0 ? 'Студія' : a.rooms],
+    [ICONS.users, 'Гостей', `до ${a.guests}`],
+    a.area ? [ICONS.ruler, 'Площа', `${a.area} м²`] : null,
+    a.floor ? [ICONS.layers, 'Поверх', a.floor] : null,
+  ].filter(Boolean);
+  const place = [a.district, a.address].filter(Boolean).join(', ') || s.city;
+  const mapQuery = [s.city, a.address].filter(Boolean).join(', ');
+
+  app.innerHTML = `
+    <a class="back" href="#/">${ICONS.back}<span>Усі квартири</span></a>
+    <div class="apt">
+      <div class="apt-main">
+        ${galleryHtml(a)}
+        <div class="apt-head">
+          ${!a.published ? '<span class="tag warn">Приховано: гості цю квартиру не бачать</span>' : ''}
+          <h1>${esc(a.title)}</h1>
+          ${place ? `<p class="muted apt-place">${ICONS.pin}<span>${esc(place)}</span></p>` : ''}
+        </div>
+        <dl class="facts">
+          ${facts.map(([ic, k, v]) => `<div>${ic}<dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        </dl>
+        ${a.description ? `<section class="block"><h2>Опис</h2><p class="pre">${esc(a.description)}</p></section>` : ''}
+        ${a.amenities.length ? `<section class="block"><h2>Зручності</h2>
+          <ul class="amenities">${a.amenities.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join('')}</ul></section>` : ''}
+        ${a.address ? `<section class="block"><h2>Розташування</h2>
+          <p class="muted">${esc(place)}</p>
+          <div class="map"><iframe title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed"></iframe></div></section>` : ''}
+      </div>
+      <aside class="apt-side">
+        <div class="book-card" id="book">${bookingHtml(a)}</div>
+      </aside>
+    </div>`;
+
+  bindGallery(a);
+  bindBooking(a);
+}
+
+function galleryHtml(a) {
+  const photos = a.photos.map(safeUrl).filter(Boolean);
+  if (!photos.length) return `<div class="gallery"><div class="g-main">${placeholder('big')}</div></div>`;
+  const many = photos.length > 1;
+  return `
+    <div class="gallery">
+      <div class="g-main">
+        <img id="g-img" src="${esc(photos[0])}" alt="${esc(a.title)}">
+        ${many ? `
+          <button class="g-nav prev" type="button" aria-label="Попереднє фото">${ICONS.back}</button>
+          <button class="g-nav next" type="button" aria-label="Наступне фото">${ICONS.next}</button>
+          <span class="g-count" id="g-count">1 / ${photos.length}</span>` : ''}
+      </div>
+      ${many ? `<div class="g-thumbs">${photos.map((p, i) => `
+        <button type="button" class="g-thumb ${i === 0 ? 'on' : ''}" data-i="${i}" aria-label="Фото ${i + 1}">
+          <img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    </div>`;
+}
+
+function bindGallery(a) {
+  const photos = a.photos.map(safeUrl).filter(Boolean);
+  const img = $('#g-img');
+  if (!img) return;
+  let i = 0;
+  const show = (n) => {
+    i = (n + photos.length) % photos.length;
+    img.src = photos[i];
+    const c = $('#g-count');
+    if (c) c.textContent = `${i + 1} / ${photos.length}`;
+    $$('.g-thumb').forEach((t, k) => t.classList.toggle('on', k === i));
+    $$('.g-thumb')[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  };
+  $('.g-nav.prev')?.addEventListener('click', () => show(i - 1));
+  $('.g-nav.next')?.addEventListener('click', () => show(i + 1));
+  $('.g-thumbs')?.addEventListener('click', (e) => {
+    const t = e.target.closest('.g-thumb');
+    if (t) show(Number(t.dataset.i));
+  });
+  swipe($('.g-main'), (dir) => photos.length > 1 && show(i + dir));
+  img.addEventListener('click', () => openLightbox(photos, i));
+}
+
+function swipe(el, cb) {
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) cb(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+}
+
+function openLightbox(photos, start) {
+  let i = start;
+  const el = document.createElement('div');
+  el.className = 'lightbox';
+  el.innerHTML = `
+    <img alt="">
+    <button class="lb-close" type="button" aria-label="Закрити">${ICONS.x}</button>
+    ${photos.length > 1 ? `
+      <button class="lb-nav prev" type="button" aria-label="Попереднє">${ICONS.back}</button>
+      <button class="lb-nav next" type="button" aria-label="Наступне">${ICONS.next}</button>
+      <span class="lb-count"></span>` : ''}`;
+  document.body.appendChild(el);
+  document.body.classList.add('no-scroll');
+  const img = $('img', el);
+  const show = (n) => {
+    i = (n + photos.length) % photos.length;
+    img.src = photos[i];
+    const c = $('.lb-count', el);
+    if (c) c.textContent = `${i + 1} / ${photos.length}`;
+  };
+  const close = () => {
+    el.remove();
+    document.body.classList.remove('no-scroll');
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('.lb-close') || e.target === el) close();
+    if (e.target.closest('.lb-nav.prev')) show(i - 1);
+    if (e.target.closest('.lb-nav.next')) show(i + 1);
+  });
+  swipe(el, (dir) => show(i + dir));
+  show(i);
+}
+
+// ---------------------------------------------------------------------
+//  Заявка на бронювання
+// ---------------------------------------------------------------------
+function bookingHtml(a) {
+  const today = todayISO();
+  const guests = Array.from({ length: Math.max(1, a.guests) }, (_, k) => k + 1);
+  return `
+    <div class="price-line"><b>${fmtPrice(a.price)}</b><span>/ доба</span></div>
+    <form id="book-form" novalidate>
+      <div class="row2">
+        <label class="field"><span>Заїзд</span><input type="date" name="check_in" min="${today}" value="${today}" required></label>
+        <label class="field"><span>Виїзд</span><input type="date" name="check_out" min="${addDaysISO(today, 1)}" value="${addDaysISO(today, 1)}" required></label>
+      </div>
+      <label class="field"><span>Гостей</span>
+        <select name="guests">${guests.map((g) => `<option value="${g}" ${g === Math.min(2, a.guests) ? 'selected' : ''}>${g}</option>`).join('')}</select>
+      </label>
+      <label class="field"><span>Ваше ім'я</span><input name="name" required maxlength="100" autocomplete="name" placeholder="Як до вас звертатися"></label>
+      <label class="field"><span>Телефон</span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
+      <label class="field"><span>Коментар <i class="muted">(необов'язково)</i></span>
+        <textarea name="comment" rows="2" maxlength="1000" placeholder="Час заїзду, побажання"></textarea></label>
+      <div class="total" id="total"></div>
+      <p class="error" id="book-err" hidden></p>
+      <button class="btn primary block" type="submit">Залишити заявку</button>
+      <p class="small muted center">Оплата зараз не потрібна. Ми зателефонуємо, щоб підтвердити бронювання.</p>
+    </form>`;
+}
+
+function bindBooking(a) {
+  const form = $('#book-form');
+  if (!form) return;
+  const ci = form.check_in, co = form.check_out;
+  const updateTotal = () => {
+    if (ci.value) co.min = addDaysISO(ci.value, 1);
+    if (ci.value && co.value && co.value <= ci.value) co.value = addDaysISO(ci.value, 1);
+    const n = nightsBetween(ci.value, co.value);
+    $('#total').innerHTML = n > 0
+      ? `<span>${fmtPrice(a.price)} × ${n} ${plural(n, ['доба', 'доби', 'діб'])}</span><b>${fmtPrice(a.price * n)}</b>`
+      : '';
+  };
+  ci.addEventListener('change', updateTotal);
+  co.addEventListener('change', updateTotal);
+  updateTotal();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('#book-err');
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+    err.hidden = true;
+
+    const data = {
+      apartment_id: a.id,
+      apartment_title: a.title.slice(0, 200),
+      check_in: ci.value,
+      check_out: co.value,
+      guests: Number(form.guests.value) || 1,
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      comment: form.comment.value.trim(),
+    };
+    if (!data.check_in || !data.check_out || nightsBetween(data.check_in, data.check_out) < 1) return fail('Оберіть дати заїзду та виїзду.');
+    if (data.check_in < todayISO()) return fail('Дата заїзду вже минула.');
+    if (!data.name) return fail("Вкажіть ваше ім'я.");
+    const digits = data.phone.replace(/\D/g, '');
+    if (digits.length < 9 || digits.length > 13) return fail('Перевірте номер телефону.');
+
+    const btn = $('button[type=submit]', form);
+    btn.disabled = true;
+    btn.textContent = 'Надсилаємо…';
+    try {
+      // У демо-режимі id квартир не схожі на uuid, тому не передаємо їх у базу.
+      if (!/^[0-9a-f-]{36}$/i.test(String(data.apartment_id))) data.apartment_id = null;
+      await store.createBooking(data);
+      const n = nightsBetween(data.check_in, data.check_out);
+      $('#book').innerHTML = `
+        <div class="success">
+          <div class="success-ic">${ICONS.check}</div>
+          <h3>Заявку надіслано!</h3>
+          <p>${esc(data.name)}, ми зателефонуємо на <b>${esc(data.phone)}</b> найближчим часом, щоб підтвердити бронювання.</p>
+          <p class="muted small">${esc(a.title)} · ${n} ${plural(n, ['доба', 'доби', 'діб'])} · ${fmtPrice(a.price * n)}</p>
+          <button class="btn block" type="button" id="book-again">Нова заявка</button>
+        </div>`;
+      $('#book-again').addEventListener('click', () => {
+        $('#book').innerHTML = bookingHtml(a);
+        bindBooking(a);
+      });
+    } catch (ex) {
+      console.error(ex);
+      fail('Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.');
+      btn.disabled = false;
+      btn.textContent = 'Залишити заявку';
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+//  Нижня панель на телефоні
+// ---------------------------------------------------------------------
+function renderMobileBar(aptId) {
+  const bar = $('#mobilebar');
+  const s = state.settings;
+  const a = aptId && state.apartments.find((x) => x.id === aptId);
+  if (a) {
+    bar.innerHTML = `
+      <div class="mb-price"><b>${fmtPrice(a.price)}</b><span class="muted">/ доба</span></div>
+      ${s.phone ? `<a class="btn icon-only" href="${telHref(s.phone)}" aria-label="Подзвонити">${ICONS.phone}</a>` : ''}
+      <button class="btn primary" type="button" id="mb-book">Забронювати</button>`;
+    $('#mb-book').addEventListener('click', () => {
+      $('#book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => $('#book-form [name=name]')?.focus({ preventScroll: true }), 500);
+    });
+  } else {
+    bar.innerHTML = contactButtons(s);
+  }
+  document.body.classList.toggle('has-mobilebar', !!bar.innerHTML.trim());
+}
+
+// ---------------------------------------------------------------------
+//  Старт
+// ---------------------------------------------------------------------
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo(0, 0);
+});
+$('#logo').addEventListener('click', () => {
+  if (location.hash && location.hash !== '#/') location.hash = '#/';
+});
+initAdmin({ reload, getState: () => state });
+
+reload().catch((e) => {
+  console.error(e);
+  app.innerHTML = `<div class="empty page-empty"><p><b>Не вдалося завантажити сайт</b></p>
+    <p class="muted">Перевірте інтернет і оновіть сторінку.</p></div>`;
+  toast(e.message, 'err');
+});
