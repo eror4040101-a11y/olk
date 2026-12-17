@@ -95,14 +95,24 @@ function renderCatalog() {
   const districts = [...new Set(state.apartments.map((a) => a.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk'));
   if (f.district && !districts.includes(f.district)) f.district = '';
 
+  const count = state.apartments.length;
+  const minPrice = count ? Math.min(...state.apartments.map((a) => a.price).filter(Boolean)) : 0;
+  const heroPhoto = safeUrl(state.apartments.find((a) => a.photos.length)?.photos[0]);
+
   app.innerHTML = `
-    <section class="hero">
-      <div class="hero-text">
+    <section class="hero ${heroPhoto ? 'has-photo' : ''}">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-inner">
         ${s.city ? `<p class="eyebrow">${ICONS.pin}<span>${esc(s.city)}</span></p>` : ''}
         <h1>${esc(s.site_name)}</h1>
         ${s.tagline ? `<p class="lead">${esc(s.tagline)}</p>` : ''}
+        <div class="hero-stats">
+          ${count ? `<span><b>${count}</b> ${plural(count, ['квартира', 'квартири', 'квартир'])}</span>` : ''}
+          ${minPrice ? `<span>від <b>${fmtPrice(minPrice)}</b> / доба</span>` : ''}
+          <span>Без передоплати</span>
+        </div>
+        <div class="hero-actions">${contactButtons(s, true)}</div>
       </div>
-      <div class="hero-actions">${contactButtons(s, true)}</div>
     </section>
 
     <section class="filters" aria-label="Фільтри">
@@ -135,10 +145,12 @@ function renderCatalog() {
     </section>
 
     <div class="results-head">
-      <p id="count" class="muted"></p>
+      <h2>Квартири <span id="count" class="count"></span></h2>
       <button class="link" id="f-reset" type="button" hidden>Скинути фільтри</button>
     </div>
     <div class="grid" id="grid"></div>`;
+
+  if (heroPhoto) $('#hero-bg').style.backgroundImage = `url(${JSON.stringify(heroPhoto)})`;
 
   $('#f-district').addEventListener('change', (e) => { f.district = e.target.value; renderGrid(); });
   $('#f-sort').addEventListener('change', (e) => { f.sort = e.target.value; renderGrid(); });
@@ -178,7 +190,7 @@ function renderGrid() {
   const list = filteredApartments();
   const active = !!(f.district || f.rooms || f.maxPrice);
   $('#f-reset').hidden = !active;
-  $('#count').textContent = `${list.length} ${plural(list.length, ['квартира', 'квартири', 'квартир'])}`;
+  $('#count').textContent = list.length;
 
   if (!state.apartments.length) {
     $('#grid').innerHTML = `<div class="empty">${ICONS.home}<p><b>Квартир поки немає</b></p>
@@ -199,17 +211,21 @@ function cardHtml(a) {
     <a class="card" href="#/a/${esc(a.id)}">
       <div class="card-media">
         ${photo ? `<img src="${esc(photo)}" alt="${esc(a.title)}" loading="lazy">` : placeholder()}
-        <span class="badge">${roomsLabel(a.rooms)}</span>
-        ${a.photos.length > 1 ? `<span class="badge right">${a.photos.length} фото</span>` : ''}
-        ${!a.published ? '<span class="badge warn">Приховано</span>' : ''}
+        <div class="card-tags">
+          <span class="badge">${roomsLabel(a.rooms)}</span>
+          ${!a.published ? '<span class="badge warn">Приховано</span>' : ''}
+        </div>
+        ${a.photos.length > 1 ? `<span class="badge photos">${ICONS.camera}${a.photos.length}</span>` : ''}
+        <span class="card-price"><b>${fmtPrice(a.price)}</b> / доба</span>
       </div>
       <div class="card-body">
         <h3>${esc(a.title)}</h3>
-        <p class="muted card-meta">${ICONS.pin}<span>${esc(a.district || a.address || state.settings.city || '—')}</span></p>
-        <div class="card-foot">
-          <p class="price"><b>${fmtPrice(a.price)}</b><span>/ доба</span></p>
-          <span class="muted small">до ${a.guests} ${plural(a.guests, ['гостя', 'гостей', 'гостей'])}</span>
-        </div>
+        <p class="card-meta">${ICONS.pin}<span>${esc([a.district, a.address].filter(Boolean).join(', ') || state.settings.city || '—')}</span></p>
+        <ul class="card-specs">
+          <li>${ICONS.users}до ${a.guests}</li>
+          ${a.area ? `<li>${ICONS.ruler}${esc(a.area)} м²</li>` : ''}
+          ${a.floor ? `<li>${ICONS.layers}${esc(a.floor)} пов.</li>` : ''}
+        </ul>
       </div>
     </a>`;
 }
@@ -231,29 +247,27 @@ async function renderApartment(id) {
   }
   document.title = `${a.title} — ${s.site_name}`;
 
-  const facts = [
-    [ICONS.door, 'Кімнати', a.rooms === 0 ? 'Студія' : a.rooms],
-    [ICONS.users, 'Гостей', `до ${a.guests}`],
-    a.area ? [ICONS.ruler, 'Площа', `${a.area} м²`] : null,
-    a.floor ? [ICONS.layers, 'Поверх', a.floor] : null,
-  ].filter(Boolean);
   const place = [a.district, a.address].filter(Boolean).join(', ') || s.city;
   const mapQuery = [s.city, a.address].filter(Boolean).join(', ');
+  const facts = [
+    [ICONS.door, a.rooms === 0 ? 'Студія' : `${a.rooms} ${plural(a.rooms, ['кімната', 'кімнати', 'кімнат'])}`],
+    [ICONS.users, `до ${a.guests} ${plural(a.guests, ['гостя', 'гостей', 'гостей'])}`],
+    a.area ? [ICONS.ruler, `${a.area} м²`] : null,
+    a.floor ? [ICONS.layers, `${a.floor} поверх`] : null,
+  ].filter(Boolean);
 
   app.innerHTML = `
     <a class="back" href="#/">${ICONS.back}<span>Усі квартири</span></a>
+    <header class="apt-top">
+      ${!a.published ? '<span class="tag warn">Приховано: гості цю квартиру не бачать</span>' : ''}
+      <h1>${esc(a.title)}</h1>
+      ${place ? `<p class="apt-place">${ICONS.pin}<span>${esc(place)}</span></p>` : ''}
+    </header>
+    ${galleryHtml(a)}
     <div class="apt">
       <div class="apt-main">
-        ${galleryHtml(a)}
-        <div class="apt-head">
-          ${!a.published ? '<span class="tag warn">Приховано: гості цю квартиру не бачать</span>' : ''}
-          <h1>${esc(a.title)}</h1>
-          ${place ? `<p class="muted apt-place">${ICONS.pin}<span>${esc(place)}</span></p>` : ''}
-        </div>
-        <dl class="facts">
-          ${facts.map(([ic, k, v]) => `<div>${ic}<dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        </dl>
-        ${a.description ? `<section class="block"><h2>Опис</h2><p class="pre">${esc(a.description)}</p></section>` : ''}
+        <ul class="facts">${facts.map(([ic, t]) => `<li>${ic}<span>${esc(t)}</span></li>`).join('')}</ul>
+        ${a.description ? `<section class="block"><h2>Про квартиру</h2><p class="pre">${esc(a.description)}</p></section>` : ''}
         ${a.amenities.length ? `<section class="block"><h2>Зручності</h2>
           <ul class="amenities">${a.amenities.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join('')}</ul></section>` : ''}
         ${a.address ? `<section class="block"><h2>Розташування</h2>
@@ -270,46 +284,42 @@ async function renderApartment(id) {
   bindBooking(a);
 }
 
+/** Мозаїка фото на ПК; на телефоні — каруселька з гортанням пальцем. */
 function galleryHtml(a) {
   const photos = a.photos.map(safeUrl).filter(Boolean);
-  if (!photos.length) return `<div class="gallery"><div class="g-main">${placeholder('big')}</div></div>`;
-  const many = photos.length > 1;
+  if (!photos.length) return `<div class="gallery"><div class="bento b1">${placeholder('big')}</div></div>`;
+  const n = Math.min(photos.length, 5);
   return `
     <div class="gallery">
-      <div class="g-main">
-        <img id="g-img" src="${esc(photos[0])}" alt="${esc(a.title)}">
-        ${many ? `
-          <button class="g-nav prev" type="button" aria-label="Попереднє фото">${ICONS.back}</button>
-          <button class="g-nav next" type="button" aria-label="Наступне фото">${ICONS.next}</button>
-          <span class="g-count" id="g-count">1 / ${photos.length}</span>` : ''}
-      </div>
-      ${many ? `<div class="g-thumbs">${photos.map((p, i) => `
-        <button type="button" class="g-thumb ${i === 0 ? 'on' : ''}" data-i="${i}" aria-label="Фото ${i + 1}">
-          <img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <div class="bento b${n}" id="bento">
+      ${photos.map((p, i) => `
+        <button type="button" class="b-item" data-i="${i}" aria-label="Фото ${i + 1}">
+          <img src="${esc(p)}" alt="${i === 0 ? esc(a.title) : ''}" ${i > 0 ? 'loading="lazy"' : ''}></button>`).join('')}
+    </div>
+    ${photos.length > 1 ? `
+      <div class="bento-bar">
+        <span class="b-count" id="b-count">1 / ${photos.length}</span>
+        <button type="button" class="b-all" id="b-all">${ICONS.grid}<span>Усі фото · ${photos.length}</span></button>
+      </div>` : ''}
     </div>`;
 }
 
 function bindGallery(a) {
   const photos = a.photos.map(safeUrl).filter(Boolean);
-  const img = $('#g-img');
-  if (!img) return;
-  let i = 0;
-  const show = (n) => {
-    i = (n + photos.length) % photos.length;
-    img.src = photos[i];
-    const c = $('#g-count');
-    if (c) c.textContent = `${i + 1} / ${photos.length}`;
-    $$('.g-thumb').forEach((t, k) => t.classList.toggle('on', k === i));
-    $$('.g-thumb')[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-  };
-  $('.g-nav.prev')?.addEventListener('click', () => show(i - 1));
-  $('.g-nav.next')?.addEventListener('click', () => show(i + 1));
-  $('.g-thumbs')?.addEventListener('click', (e) => {
-    const t = e.target.closest('.g-thumb');
-    if (t) show(Number(t.dataset.i));
+  const bento = $('#bento');
+  if (!bento) return;
+  bento.addEventListener('click', (e) => {
+    const b = e.target.closest('.b-item');
+    if (b) openLightbox(photos, Number(b.dataset.i));
   });
-  swipe($('.g-main'), (dir) => photos.length > 1 && show(i + dir));
-  img.addEventListener('click', () => openLightbox(photos, i));
+  $('#b-all')?.addEventListener('click', () => openLightbox(photos, 0));
+  const count = $('#b-count');
+  if (count) {
+    bento.addEventListener('scroll', () => {
+      const i = Math.round(bento.scrollLeft / bento.clientWidth);
+      count.textContent = `${Math.min(i + 1, photos.length)} / ${photos.length}`;
+    }, { passive: true });
+  }
 }
 
 function swipe(el, cb) {
@@ -485,7 +495,7 @@ function renderMobileBar(aptId) {
 // ---------------------------------------------------------------------
 window.addEventListener('hashchange', () => {
   render();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 });
 $('#logo').addEventListener('click', () => {
   if (location.hash && location.hash !== '#/') location.hash = '#/';
