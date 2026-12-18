@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=11';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=12';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -67,7 +67,6 @@ export function storyHtml(state) {
           <h1 class="st-name">${esc(s.site_name)}<b>.</b></h1>
           <p class="st-sub">ПОДОБОВА ОРЕНДА${city}</p>
         </div>
-        <p class="st-welcome" id="st-welcome">Ласкаво просимо<b>.</b></p>
         <div class="st-hint" id="st-hint"><span></span>Гортайте</div>
       </div>
     </section>
@@ -136,7 +135,7 @@ export function bindStory(state) {
   const el = (id) => root.querySelector('#' + id);
   const key = el('st-key'), rope = el('st-rope'), logo = el('st-logo');
   const doorL = el('st-door-l'), doorR = el('st-door-r'), photo = el('st-photo');
-  const welcome = el('st-welcome'), hint = el('st-hint');
+  const hint = el('st-hint');
   const shots = [...root.querySelectorAll('.st-shot')];
   const dots = [...root.querySelectorAll('.st-steps span')];
   const num = el('st-num'), unit = el('st-unit'), text = el('st-text');
@@ -167,8 +166,6 @@ export function bindStory(state) {
     logo.style.opacity = 1 - seg(p, 0.48, 0.66);
     logo.style.transform = `scale(${1 + seg(p, 0.48, 0.8) * 0.35})`;
     photo.style.transform = `scale(${1.3 - open * 0.22})`;
-    welcome.style.opacity = seg(p, 0.78, 0.92);
-    welcome.style.transform = `translate3d(0, ${(1 - seg(p, 0.78, 0.95)) * 40}px, 0)`;
     hint.style.opacity = 1 - seg(p, 0, 0.08);
 
     // --- 2. прогулянка: кожне наступне фото плавно проявляється й «наближається»,
