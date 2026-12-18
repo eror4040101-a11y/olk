@@ -4,6 +4,8 @@ import {
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
 } from './utils.js';
 import { initAdmin, openAdminEntry } from './admin.js';
+import { CONFIG } from './config.js';
+import { storyHtml, bindStory, unbindStory } from './story.js';
 
 const state = {
   settings: null,
@@ -44,8 +46,14 @@ function applySettings() {
 
   $('#top-actions').innerHTML = `
     ${s.phone ? `<a class="top-phone" href="${telHref(s.phone)}">${ICONS.phone}<span>${esc(s.phone)}</span></a>` : ''}
+    ${CONFIG.STORY ? `<a class="btn sm primary top-cta" href="#catalog" id="top-book">Забронювати</a>` : ''}
     ${state.isAdmin ? `<button class="btn sm admin-btn" id="open-admin" type="button">${ICONS.gear}<span>Адмінка</span></button>` : ''}`;
   $('#open-admin')?.addEventListener('click', openAdminEntry);
+  $('#top-book')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (currentAptId()) { $('#book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    $('#catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   const year = new Date().getFullYear();
   $('#footer').innerHTML = `
@@ -78,6 +86,8 @@ function currentAptId() {
 }
 
 function render() {
+  unbindStory();
+  document.body.classList.remove('story-mode');
   const id = currentAptId();
   if (id) renderApartment(id);
   else renderCatalog();
@@ -99,8 +109,10 @@ function renderCatalog() {
   const minPrice = count ? Math.min(...state.apartments.map((a) => a.price).filter(Boolean)) : 0;
   const heroPhoto = safeUrl(state.apartments.find((a) => a.photos.length)?.photos[0]);
 
-  app.innerHTML = `
-    <section class="hero ${heroPhoto ? 'has-photo' : ''}">
+  const story = CONFIG.STORY && state.apartments.some((a) => a.photos.length) ? storyHtml(state) : '';
+
+  app.innerHTML = story + `
+    ${story ? '' : `<section class="hero ${heroPhoto ? 'has-photo' : ''}">
       <div class="hero-bg" id="hero-bg"></div>
       <div class="hero-inner">
         ${s.city ? `<p class="eyebrow">${ICONS.pin}<span>${esc(s.city)}</span></p>` : ''}
@@ -113,9 +125,10 @@ function renderCatalog() {
         </div>
         <div class="hero-actions">${contactButtons(s, true)}</div>
       </div>
-    </section>
+    </section>`}
 
-    <section class="filters" aria-label="Фільтри">
+    ${story ? `<div class="catalog-head" id="catalog"><p class="st-kicker">Каталог</p><h2>ОБЕРІТЬ СВОЮ КВАРТИРУ<b>.</b></h2></div>` : ''}
+    <section class="filters ${story ? 'plain' : ''}" aria-label="Фільтри">
       <label class="field">
         <span>Район</span>
         <select id="f-district">
@@ -150,7 +163,8 @@ function renderCatalog() {
     </div>
     <div class="grid" id="grid"></div>`;
 
-  if (heroPhoto) $('#hero-bg').style.backgroundImage = `url(${JSON.stringify(heroPhoto)})`;
+  if (story) { document.body.classList.add('story-mode'); bindStory(state); }
+  if (heroPhoto && $('#hero-bg')) $('#hero-bg').style.backgroundImage = `url(${JSON.stringify(heroPhoto)})`;
 
   $('#f-district').addEventListener('change', (e) => { f.district = e.target.value; renderGrid(); });
   $('#f-sort').addEventListener('change', (e) => { f.sort = e.target.value; renderGrid(); });
