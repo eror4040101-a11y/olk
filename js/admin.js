@@ -1,12 +1,12 @@
 // Адмінка: відкривається після N натискань на лого + пароль.
 // Права перевіряє сервер (Supabase RLS), прихований вхід — лише для зручності.
 
-import { store, isDemo, normApt } from './store.js?v=14';
-import { CONFIG } from './config.js?v=14';
+import { store, isDemo, normApt } from './store.js?v=15';
+import { CONFIG } from './config.js?v=15';
 import {
   $, $$, esc, fmtPrice, plural, toast, modal, safeUrl, isHexColor, telHref, fmtDate, fmtDateTime,
   nightsBetween, placeholder, ICONS,
-} from './utils.js?v=14';
+} from './utils.js?v=15';
 
 const AMENITIES = [
   'Wi‑Fi', 'Кондиціонер', 'Світло під час відключень', 'Пральна машина', 'Кухня', 'Бойлер',

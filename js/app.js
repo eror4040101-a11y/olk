@@ -1,11 +1,11 @@
-import { store } from './store.js?v=14';
+import { store } from './store.js?v=15';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=14';
-import { initAdmin, openAdminEntry } from './admin.js?v=14';
-import { CONFIG } from './config.js?v=14';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=14';
+} from './utils.js?v=15';
+import { initAdmin, openAdminEntry } from './admin.js?v=15';
+import { CONFIG } from './config.js?v=15';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=15';
 
 const state = {
   settings: null,
@@ -114,7 +114,8 @@ function renderCatalog() {
   const minPrice = count ? Math.min(...state.apartments.map((a) => a.price).filter(Boolean)) : 0;
   const heroPhoto = safeUrl(state.apartments.find((a) => a.photos.length)?.photos[0]);
 
-  const story = CONFIG.STORY && state.apartments.some((a) => a.photos.length) ? storyHtml(state) : '';
+  const parts = CONFIG.STORY && state.apartments.some((a) => a.photos.length) ? storyHtml(state) : null;
+  const story = parts ? parts.top : '';
 
   app.innerHTML = story + `
     ${story ? '' : `<section class="hero ${heroPhoto ? 'has-photo' : ''}">
@@ -166,7 +167,8 @@ function renderCatalog() {
       <h2>Квартири <span id="count" class="count"></span></h2>
       <button class="link" id="f-reset" type="button" hidden>Скинути фільтри</button>
     </div>
-    <div class="grid" id="grid"></div>`;
+    <div class="grid" id="grid"></div>
+    ${parts ? parts.bottom : ''}`;
 
   if (story) { document.body.classList.add('story-mode'); bindStory(state); }
   if (heroPhoto && $('#hero-bg')) $('#hero-bg').style.backgroundImage = `url(${JSON.stringify(heroPhoto)})`;

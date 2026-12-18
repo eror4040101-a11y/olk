@@ -741,3 +741,4 @@ body.story-mode main { margin-top: -72px; }
 .st-more.show { animation: stPulse 2.4s ease-in-out 0.6s infinite; }
 @keyframes stPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 12px transparent; } }
 @media (max-width: 720px) { .st-more { bottom: 12vh; white-space: nowrap; } }
+body.story-mode .footer { border-radius: 0; border-top: 1px solid rgba(255,255,255,.08); }

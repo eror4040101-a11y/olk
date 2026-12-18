@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=14';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=15';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -42,20 +42,15 @@ export function storyHtml(state) {
   const s = state.settings;
   const list = state.apartments;
   const f = featured(list);
-  if (!f) return '';
+  if (!f) return null;
   const photos = f.photos.map(safeUrl).filter(Boolean);
   const steps = walkSteps(f).slice(0, Math.max(1, Math.min(photos.length, 5)));
   const shots = photos.slice(0, steps.length);
   const city = s.city ? ` · ${esc(s.city.toUpperCase())}` : '';
   const minPrice = Math.min(...list.map((a) => a.price).filter(Boolean));
   const allAmen = [...new Set(list.flatMap((a) => a.amenities))];
-  const marquee = [s.city, ...new Set(list.map((a) => a.district).filter(Boolean)), ...allAmen.slice(0, 5), 'Без передоплати']
-    .filter(Boolean).map((t) => esc(String(t).toUpperCase()));
-  const marqueeRow = marquee.map((t) => `<span>${t}</span><i>✦</i>`).join('');
-  const statement = (s.tagline || 'Затишні квартири подобово').replace(/\.$/, '');
-  const second = photos[Math.min(1, photos.length - 1)];
 
-  return `
+  const top = `
   <div class="story" id="story">
     <section class="st-intro" id="st-intro">
       <div class="st-pin">
@@ -86,14 +81,10 @@ export function storyHtml(state) {
       </div>
     </section>
 
-    <div class="st-marquee" aria-hidden="true"><div class="st-track">${marqueeRow}${marqueeRow}${marqueeRow}</div></div>
+  </div>`;
 
-    <section class="st-statement">
-      <div class="st-stripe"></div>
-      <h2 class="st-big">${esc(statement.toUpperCase())}<b>.</b></h2>
-      <div class="st-cut" id="st-cut"><img src="${esc(second)}" alt="" loading="lazy"></div>
-    </section>
-
+  const bottom = `
+  <div class="story story-end">
     <section class="st-stats" id="st-stats">
       <div><b data-count="${list.length}">0</b><span>${plural(list.length, ['квартира', 'квартири', 'квартир'])}</span></div>
       <div><b data-count="${minPrice}">0</b><span>грн / доба — від</span></div>
@@ -110,6 +101,8 @@ export function storyHtml(state) {
       <p class="st-note">від ${fmtPrice(minPrice)} / доба · без передоплати</p>
     </section>
   </div>`;
+
+  return { top, bottom };
 }
 
 export function unbindStory() {
@@ -243,10 +236,10 @@ export function bindStory(state) {
       });
     });
   }, { threshold: 0.35 });
-  const stats = root.querySelector('#st-stats');
+  const stats = document.getElementById('st-stats');
   if (stats) observer.observe(stats);
 
-  root.querySelectorAll('[data-go-catalog]').forEach((a) => a.addEventListener('click', (e) => {
+  document.querySelectorAll('[data-go-catalog]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
