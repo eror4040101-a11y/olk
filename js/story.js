@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=9';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=10';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -162,19 +162,22 @@ export function bindStory(state) {
     //        попереднє тим часом повільно відпливає вперед і темніє
     const n = shots.length;
     if (n) {
-      const local = smooth.walk * n;
+      // t: 0 — перше фото, n-1 — останнє. Перехід до наступного фото
+      // починається з першого ж руху коліщатка, без «порожньої» прокрутки.
+      const t = Math.min(n - 1, smooth.walk * (n - 1) * 1.12);
+      const fade = 0.8; // яку частину кроку займає перетікання фото
       shots.forEach((s, i) => {
-        const inT = i === 0 ? 1 : smoothstep(clamp((local - i + 0.55) / 0.65)); // проявлення
-        const outT = i === n - 1 ? 0 : smoothstep(clamp((local - i - 0.45) / 0.65)); // відхід
-        const life = clamp((local - i + 0.55) / 1.55); // повільний наїзд камери весь час, поки фото на екрані
+        const inT = i === 0 ? 1 : smoothstep(clamp((t - (i - 1)) / fade));
+        const outT = i === n - 1 ? 0 : smoothstep(clamp((t - i) / fade));
+        const life = clamp((t - (i - 1)) / 2);
         s.style.opacity = inT;
-        s.style.transform = `scale(${(1.16 - 0.1 * life + 0.06 * outT).toFixed(4)})`;
+        s.style.transform = `scale(${(1.14 - 0.1 * life + 0.05 * outT).toFixed(4)})`;
         s.style.filter = outT > 0.01 ? `brightness(${(1 - 0.35 * outT).toFixed(3)})` : '';
       });
-      const step = Math.min(n - 1, Math.max(0, Math.round(local - 0.25)));
+      const step = Math.min(n - 1, Math.floor(t + 0.45));
       const st = steps[step];
-      const k = ease(clamp((local - step + 0.25) / 0.5));
-      num.textContent = fmtNum(Math.round(st.num * (step === 0 ? 1 : k)));
+      const k = step === 0 ? 1 : ease(clamp((t - step + 0.45) / 0.55));
+      num.textContent = fmtNum(Math.round(st.num * k));
       if (step !== lastStep) {
         lastStep = step;
         unit.textContent = st.unit;
