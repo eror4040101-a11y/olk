@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=15';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=16';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -21,9 +21,9 @@ const KEY_SVG = `
 let handler = null;
 let observer = null;
 
-/** Квартира для «прогулянки»: та, в якій найбільше фото. */
+/** Квартира для «прогулянки»: перша з фото в порядку адмінки (порядок міняють стрілками ↑↓). */
 function featured(list) {
-  return [...list].filter((a) => a.photos.length).sort((a, b) => b.photos.length - a.photos.length)[0] || null;
+  return list.find((a) => a.photos.length) || null;
 }
 
 function walkSteps(a) {

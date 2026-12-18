@@ -1,11 +1,11 @@
-import { store } from './store.js?v=15';
+import { store } from './store.js?v=16';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=15';
-import { initAdmin, openAdminEntry } from './admin.js?v=15';
-import { CONFIG } from './config.js?v=15';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=15';
+} from './utils.js?v=16';
+import { initAdmin, openAdminEntry } from './admin.js?v=16';
+import { CONFIG } from './config.js?v=16';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=16';
 
 const state = {
   settings: null,
