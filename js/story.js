@@ -149,34 +149,44 @@ export function bindStory(state) {
     return total > 0 ? clamp(-r.top / total) : 0;
   };
 
-  const frame = () => {
+  // Плавність: показуємо не точну позицію прокрутки, а «доганяємо» її.
+  // Колесо мишки стрибає по 100px — без цього фото перемикались би ривками.
+  const smooth = { intro: 0, walk: 0 };
+  const smoothstep = (t) => t * t * (3 - 2 * t);
+
+  const draw = () => {
     // --- 1. ключ і двері
-    const p = reduced ? 1 : progress(intro);
+    const p = reduced ? 1 : smooth.intro;
     const drop = ease(seg(p, 0, 0.32));
     const turn = ease(seg(p, 0.32, 0.46));
     const open = ease(seg(p, 0.5, 0.86));
-    rope.style.transform = `translateY(${(drop - 1) * 70}vh)`;
+    rope.style.transform = `translate3d(0, ${(drop - 1) * 70}vh, 0)`;
     key.style.transform = `perspective(400px) rotateY(${turn * 160}deg) scale(${1 + turn * 0.15})`;
-    doorL.style.transform = `translateX(${-open * 101}%)`;
-    doorR.style.transform = `translateX(${open * 101}%)`;
+    doorL.style.transform = `translate3d(${-open * 101}%, 0, 0)`;
+    doorR.style.transform = `translate3d(${open * 101}%, 0, 0)`;
     logo.style.opacity = 1 - seg(p, 0.48, 0.66);
     logo.style.transform = `scale(${1 + seg(p, 0.48, 0.8) * 0.35})`;
     photo.style.transform = `scale(${1.3 - open * 0.22})`;
     welcome.style.opacity = seg(p, 0.78, 0.92);
-    welcome.style.transform = `translateY(${(1 - seg(p, 0.78, 0.95)) * 40}px)`;
+    welcome.style.transform = `translate3d(0, ${(1 - seg(p, 0.78, 0.95)) * 40}px, 0)`;
     hint.style.opacity = 1 - seg(p, 0, 0.08);
 
-    // --- 2. прогулянка квартирою
+    // --- 2. прогулянка: кожне наступне фото плавно проявляється й «наближається»,
+    //        попереднє тим часом повільно відпливає вперед і темніє
     const n = shots.length;
     if (n) {
-      const local = progress(walk) * n;
+      const local = smooth.walk * n;
       shots.forEach((s, i) => {
-        s.style.opacity = i === 0 ? 1 : clamp((local - i + 0.35) / 0.35);
-        s.style.transform = `scale(${1.14 - 0.14 * clamp(local - i + 0.35, 0, 1.35) / 1.35})`;
+        const inT = i === 0 ? 1 : smoothstep(clamp((local - i + 0.55) / 0.65)); // проявлення
+        const outT = i === n - 1 ? 0 : smoothstep(clamp((local - i - 0.45) / 0.65)); // відхід
+        const life = clamp((local - i + 0.55) / 1.55); // повільний наїзд камери весь час, поки фото на екрані
+        s.style.opacity = inT;
+        s.style.transform = `scale(${(1.16 - 0.1 * life + 0.06 * outT).toFixed(4)})`;
+        s.style.filter = outT > 0.01 ? `brightness(${(1 - 0.35 * outT).toFixed(3)})` : '';
       });
-      const step = Math.min(n - 1, Math.max(0, Math.floor(local)));
+      const step = Math.min(n - 1, Math.max(0, Math.round(local - 0.25)));
       const st = steps[step];
-      const k = ease(clamp((local - step) / 0.45));
+      const k = ease(clamp((local - step + 0.25) / 0.5));
       num.textContent = fmtNum(Math.round(st.num * (step === 0 && local <= 0 ? 0 : k)));
       if (step !== lastStep) {
         lastStep = step;
@@ -191,19 +201,31 @@ export function bindStory(state) {
     if (cut) {
       const r = cut.getBoundingClientRect();
       const t = clamp(1 - (r.top + r.height) / (innerHeight + r.height));
-      cut.style.transform = `translateY(${(0.5 - t) * 80}px)`;
+      cut.style.transform = `translate3d(0, ${(0.5 - t) * 80}px, 0)`;
     }
   };
 
-  let ticking = false;
+  let running = false;
+  const loop = () => {
+    if (!document.getElementById('story')) { running = false; return; }
+    const ti = progress(intro), tw = progress(walk);
+    // 0.09 — наскільки швидко «доганяємо» прокрутку: менше = плавніше, але з більшою затримкою
+    smooth.intro += (ti - smooth.intro) * 0.09;
+    smooth.walk += (tw - smooth.walk) * 0.09;
+    draw();
+    if (Math.abs(ti - smooth.intro) > 0.0004 || Math.abs(tw - smooth.walk) > 0.0004) requestAnimationFrame(loop);
+    else { smooth.intro = ti; smooth.walk = tw; draw(); running = false; }
+  };
   handler = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { ticking = false; if (document.getElementById('story')) frame(); });
+    if (running) return;
+    running = true;
+    requestAnimationFrame(loop);
   };
   window.addEventListener('scroll', handler, { passive: true });
   window.addEventListener('resize', handler);
-  frame();
+  smooth.intro = progress(intro);
+  smooth.walk = progress(walk);
+  draw();
 
   // --- 4. лічильники, коли блок з'являється на екрані
   observer = new IntersectionObserver((entries) => {
