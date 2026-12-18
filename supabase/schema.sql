@@ -35,7 +35,7 @@ create table if not exists public.settings (
   viber      text not null default '',
   about      text not null default '',
   logo_url   text not null default '',
-  accent     text not null default '#c2410c',
+  accent     text not null default '#18181b',
   updated_at timestamptz not null default now()
 );
 insert into public.settings (id) values (1) on conflict (id) do nothing;

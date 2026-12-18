@@ -1,12 +1,12 @@
 // Адмінка: відкривається після N натискань на лого + пароль.
 // Права перевіряє сервер (Supabase RLS), прихований вхід — лише для зручності.
 
-import { store, isDemo, normApt } from './store.js?v=13';
-import { CONFIG } from './config.js?v=13';
+import { store, isDemo, normApt } from './store.js?v=14';
+import { CONFIG } from './config.js?v=14';
 import {
   $, $$, esc, fmtPrice, plural, toast, modal, safeUrl, isHexColor, telHref, fmtDate, fmtDateTime,
   nightsBetween, placeholder, ICONS,
-} from './utils.js?v=13';
+} from './utils.js?v=14';
 
 const AMENITIES = [
   'Wi‑Fi', 'Кондиціонер', 'Світло під час відключень', 'Пральна машина', 'Кухня', 'Бойлер',
@@ -543,7 +543,7 @@ async function tabSettings(body) {
 
   const form = $('#st', body);
   for (const k of ['site_name', 'tagline', 'city', 'about', 'phone', 'viber', 'telegram']) form[k].value = s[k] || '';
-  form.accent.value = isHexColor(s.accent) ? s.accent : '#c2410c';
+  form.accent.value = isHexColor(s.accent) ? s.accent : '#18181b';
   const accentVal = $('#accent-val', body);
   accentVal.textContent = form.accent.value;
   form.accent.addEventListener('input', () => {

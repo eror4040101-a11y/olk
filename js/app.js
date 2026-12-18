@@ -1,11 +1,11 @@
-import { store } from './store.js?v=13';
+import { store } from './store.js?v=14';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=13';
-import { initAdmin, openAdminEntry } from './admin.js?v=13';
-import { CONFIG } from './config.js?v=13';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=13';
+} from './utils.js?v=14';
+import { initAdmin, openAdminEntry } from './admin.js?v=14';
+import { CONFIG } from './config.js?v=14';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=14';
 
 const state = {
   settings: null,
@@ -36,7 +36,12 @@ export async function reload() {
 
 function applySettings() {
   const s = state.settings;
-  document.documentElement.style.setProperty('--accent', isHexColor(s.accent) ? s.accent : '#c2410c');
+  const accent = isHexColor(s.accent) ? s.accent : '#18181b';
+  document.documentElement.style.setProperty('--accent', accent);
+  // на темних блоках потрібен світлий акцент: темний колір бренду замінюємо світло-сірим
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16) / 255);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  document.documentElement.style.setProperty('--hl', lum < 0.4 ? '#d4d4d8' : accent);
 
   const logo = safeUrl(s.logo_url);
   $('#logo-mark').innerHTML = logo

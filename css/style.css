@@ -2,17 +2,19 @@
    Кольори й розміри. --accent змінюється з адмінки (Налаштування → Вигляд).
    ===================================================================== */
 :root {
-  --accent: #c2410c;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
+  --accent: #18181b;
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, #fff);
   --accent-ink: color-mix(in srgb, var(--accent) 78%, #000);
-  --bg: #f5f4f0;
+  /* акцент на темному тлі: світло-сірий (або колір бренду, якщо він світлий — див. app.js) */
+  --hl: #d4d4d8;
+  --bg: #f4f4f5;
   --surface: #ffffff;
-  --field: #f3f2ee;
-  --ink: #111113;
+  --field: #ededef;
+  --ink: #0a0a0a;
   --ink-2: #3f3f46;
   --muted: #71717a;
-  --line: #e4e2dc;
-  --line-2: #eeece7;
+  --line: #e4e4e7;
+  --line-2: #ececee;
   --ok: #15803d;
   --warn: #b45309;
   --err: #b91c1c;
@@ -361,7 +363,7 @@ select {
 .lb-count { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #fff; font-weight: 700; }
 
 /* ---------- підвал ---------- */
-.footer { background: #111113; color: #f4f4f5; padding: 64px 0 0; margin-top: auto; border-radius: 32px 32px 0 0; }
+.footer { background: #0a0a0a; color: #f4f4f5; padding: 64px 0 0; margin-top: auto; border-radius: 32px 32px 0 0; }
 .footer .muted { color: #a1a1aa; }
 .footer-in { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 40px; }
 .footer-about { max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
@@ -381,7 +383,7 @@ select {
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 200; transform: translate(-50%, 20px);
   max-width: calc(100vw - 32px); padding: 13px 20px; border-radius: 16px;
-  background: #111113; color: #fff; font-weight: 600; box-shadow: var(--shadow-lg);
+  background: #0a0a0a; color: #fff; font-weight: 600; box-shadow: var(--shadow-lg);
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -581,10 +583,12 @@ select {
 :root { --cond: 'Oswald', 'Manrope', system-ui, sans-serif; }
 body { overflow-x: clip; }
 .story { width: 100vw; margin-left: calc(50% - 50vw); color: #fff; }
-.story b { color: var(--accent); }
+.story b { color: var(--hl); }
 .st-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0c0c0e; }
 body.story-mode .topbar { background: rgba(12,12,14,.72); color: #fff; }
-body.story-mode .topbar .logo-letter { background: var(--accent); }
+body.story-mode .topbar .logo-letter { background: #fafafa; color: #0a0a0a; }
+body.story-mode .top-cta { background: #fafafa; border-color: #fafafa; color: #0a0a0a; }
+body.story-mode .top-cta:hover { background: #d4d4d8; border-color: #d4d4d8; }
 body.story-mode .top-phone { background: transparent; border-color: rgba(255,255,255,.25); color: #fff; }
 .top-cta { box-shadow: none; }
 body.story-mode main { margin-top: -72px; }
@@ -601,7 +605,7 @@ body.story-mode main { margin-top: -72px; }
 .st-door.left { left: 0; box-shadow: inset -1px 0 0 rgba(255,255,255,.12); }
 .st-door.right { right: 0; box-shadow: inset 1px 0 0 rgba(255,255,255,.12); }
 .st-door.left::after, .st-door.right::after {
-  content: ''; position: absolute; top: 50%; width: 6px; height: 64px; margin-top: -32px; border-radius: 3px; background: var(--accent);
+  content: ''; position: absolute; top: 50%; width: 6px; height: 64px; margin-top: -32px; border-radius: 3px; background: var(--hl);
 }
 .st-door.left::after { right: 22px; } .st-door.right::after { left: 22px; }
 .st-logo {
@@ -610,7 +614,7 @@ body.story-mode main { margin-top: -72px; }
 }
 .st-rope { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; will-change: transform; }
 .st-line { width: 2px; height: 60vh; margin-top: -60vh; background: linear-gradient(transparent, rgba(255,255,255,.5)); }
-.st-key { width: clamp(34px, 5vw, 52px); color: var(--accent); transform-origin: 50% 50%; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.st-key { width: clamp(34px, 5vw, 52px); color: var(--hl); transform-origin: 50% 50%; filter: drop-shadow(0 0 18px rgba(255,255,255,.35)); }
 .st-key svg { width: 100%; height: auto; display: block; }
 .st-name {
   font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; line-height: .92;
@@ -639,13 +643,13 @@ body.story-mode main { margin-top: -72px; }
 .st-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 10px; }
 .st-counter { display: flex; align-items: baseline; gap: 14px; font-family: var(--cond); font-weight: 700; line-height: .9; }
 .st-counter b { font-size: clamp(88px, 15vw, 210px); color: #fff; font-variant-numeric: tabular-nums; }
-.st-counter span { font-size: clamp(22px, 3vw, 40px); text-transform: uppercase; color: var(--accent); }
+.st-counter span { font-size: clamp(22px, 3vw, 40px); text-transform: uppercase; color: var(--hl); }
 .st-cap-text { margin-top: 14px; font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; color: rgba(255,255,255,.9); }
 .st-cap-text.in { animation: stIn .6s cubic-bezier(.2,.7,.2,1); }
 @keyframes stIn { from { opacity: 0; transform: translateY(14px); } }
 .st-steps { position: absolute; right: max(20px, 4vw); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 2; }
 .st-steps span { width: 4px; height: 34px; border-radius: 2px; background: rgba(255,255,255,.25); transition: background .3s; }
-.st-steps span.on { background: var(--accent); }
+.st-steps span.on { background: #fafafa; }
 .st-open {
   position: absolute; right: max(20px, 4vw); bottom: 7vh; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px; padding: 12px 20px; border-radius: 999px;
@@ -655,15 +659,16 @@ body.story-mode main { margin-top: -72px; }
 .st-open:hover { background: rgba(255,255,255,.24); }
 
 /* 3. біжучий рядок */
-.st-marquee { overflow: hidden; background: var(--accent); color: #0c0c0e; padding: 18px 0; }
+.st-marquee { overflow: hidden; background: var(--hl); color: #0a0a0a; padding: 18px 0; }
 .st-track { display: flex; width: max-content; animation: stMarquee 40s linear infinite; }
 .st-track span, .st-track i { font-family: var(--cond); font-weight: 700; font-size: clamp(26px, 4vw, 54px); line-height: 1; white-space: nowrap; font-style: normal; }
 .st-track i { margin: 0 .55em; opacity: .55; }
 @keyframes stMarquee { to { transform: translateX(-33.333%); } }
 
 /* 4. великий заголовок */
-.st-statement { position: relative; background: #f2f0ea; color: #0c0c0e; padding: 18vh max(24px, 6vw); overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4vw; }
+.st-statement { position: relative; background: #ececee; color: #0a0a0a; padding: 18vh max(24px, 6vw); overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4vw; }
 .st-stripe { position: absolute; top: 0; bottom: 0; left: 58%; width: 14vw; background: var(--accent); }
+.st-statement b { color: var(--muted); }
 .st-big { position: relative; z-index: 1; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: clamp(48px, 8vw, 130px); line-height: .92; }
 .st-cut { position: relative; z-index: 1; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px rgba(0,0,0,.25); will-change: transform; }
 .st-cut img { width: 100%; height: 100%; object-fit: cover; }
@@ -679,14 +684,16 @@ body.story-mode main { margin-top: -72px; }
 .st-cta { background: #0c0c0e; text-align: center; padding: 14vh 24px 16vh; border-top: 1px solid rgba(255,255,255,.1); }
 .st-cta h2 { font-family: var(--cond); font-weight: 700; font-size: clamp(48px, 9vw, 140px); line-height: .95; letter-spacing: 0; }
 .st-cta-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+.st-cta-btns .btn.primary { background: #fafafa; border-color: #fafafa; color: #0a0a0a; box-shadow: none; }
+.st-cta-btns .btn.primary:hover { background: #d4d4d8; border-color: #d4d4d8; }
 .st-cta-btns .btn:not(.primary) { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
 .st-note { margin-top: 18px; color: rgba(255,255,255,.55); font-weight: 600; }
 
 /* каталог після історії */
 .catalog-head { padding: 80px 0 24px; scroll-margin-top: 72px; }
-.st-kicker { font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.st-kicker { font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .catalog-head h2 { font-family: var(--cond); font-weight: 700; font-size: clamp(40px, 6vw, 84px); line-height: .95; letter-spacing: 0; }
-.catalog-head h2 b { color: var(--accent); }
+.catalog-head h2 b { color: var(--muted); }
 .filters.plain { margin: 0; box-shadow: var(--shadow); }
 
 /* без анімацій */
@@ -728,9 +735,9 @@ body.story-mode main { margin-top: -72px; }
 }
 .st-more.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .st-more b { color: #fff; }
-.st-more-ic { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-.st-more-ic i { width: 10px; height: 10px; margin-top: -4px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); animation: stArrow 1.2s ease-in-out infinite; }
+.st-more-ic { width: 34px; height: 34px; border-radius: 50%; background: #fafafa; display: grid; place-items: center; }
+.st-more-ic i { width: 10px; height: 10px; margin-top: -4px; border-right: 2.5px solid #0a0a0a; border-bottom: 2.5px solid #0a0a0a; transform: rotate(45deg); animation: stArrow 1.2s ease-in-out infinite; }
 @keyframes stArrow { 0%, 100% { transform: translateY(-2px) rotate(45deg); } 50% { transform: translateY(4px) rotate(45deg); } }
 .st-more.show { animation: stPulse 2.4s ease-in-out 0.6s infinite; }
-@keyframes stPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 12px transparent; } }
+@keyframes stPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 12px transparent; } }
 @media (max-width: 720px) { .st-more { bottom: 12vh; white-space: nowrap; } }
