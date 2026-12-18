@@ -715,3 +715,22 @@ body.story-mode main { margin-top: -72px; }
 }
 .min-note { display: flex; align-items: center; gap: 8px; margin: -8px 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
 .min-note .ic { width: 16px; height: 16px; }
+
+/* «Продовжуйте гортати» на першому фото після дверей */
+.st-more {
+  position: absolute; left: 50%; bottom: 9vh; z-index: 4;
+  display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 999px;
+  background: rgba(12,12,14,.55); border: 1px solid rgba(255,255,255,.22); color: #fff;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-family: var(--cond); font-weight: 600; font-size: clamp(16px, 1.6vw, 20px); letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 40px) scale(.7);
+  transition: opacity .35s ease, transform .55s cubic-bezier(.34, 1.7, .5, 1);
+}
+.st-more.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.st-more b { color: #fff; }
+.st-more-ic { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+.st-more-ic i { width: 10px; height: 10px; margin-top: -4px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); animation: stArrow 1.2s ease-in-out infinite; }
+@keyframes stArrow { 0%, 100% { transform: translateY(-2px) rotate(45deg); } 50% { transform: translateY(4px) rotate(45deg); } }
+.st-more.show { animation: stPulse 2.4s ease-in-out 0.6s infinite; }
+@keyframes stPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 12px transparent; } }
+@media (max-width: 720px) { .st-more { bottom: 12vh; white-space: nowrap; } }

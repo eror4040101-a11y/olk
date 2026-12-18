@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=12';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=13';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -68,6 +68,7 @@ export function storyHtml(state) {
           <p class="st-sub">ПОДОБОВА ОРЕНДА${city}</p>
         </div>
         <div class="st-hint" id="st-hint"><span></span>Гортайте</div>
+        <div class="st-more" id="st-more"><span class="st-more-ic"><i></i></span><b>Продовжуйте гортати</b></div>
       </div>
     </section>
 
@@ -135,7 +136,7 @@ export function bindStory(state) {
   const el = (id) => root.querySelector('#' + id);
   const key = el('st-key'), rope = el('st-rope'), logo = el('st-logo');
   const doorL = el('st-door-l'), doorR = el('st-door-r'), photo = el('st-photo');
-  const hint = el('st-hint');
+  const hint = el('st-hint'), more = el('st-more');
   const shots = [...root.querySelectorAll('.st-shot')];
   const dots = [...root.querySelectorAll('.st-steps span')];
   const num = el('st-num'), unit = el('st-unit'), text = el('st-text');
@@ -167,6 +168,8 @@ export function bindStory(state) {
     logo.style.transform = `scale(${1 + seg(p, 0.48, 0.8) * 0.35})`;
     photo.style.transform = `scale(${1.3 - open * 0.22})`;
     hint.style.opacity = 1 - seg(p, 0, 0.08);
+    // підказка вискакує, коли двері вже відчинились, і ховається, щойно почалась прогулянка
+    more.classList.toggle('show', p > 0.84 && smooth.walk < 0.02);
 
     // --- 2. прогулянка: кожне наступне фото плавно проявляється й «наближається»,
     //        попереднє тим часом повільно відпливає вперед і темніє
