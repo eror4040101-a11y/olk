@@ -1,11 +1,11 @@
-import { store } from './store.js?v=16';
+import { store } from './store.js?v=17';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=16';
-import { initAdmin, openAdminEntry } from './admin.js?v=16';
-import { CONFIG } from './config.js?v=16';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=16';
+} from './utils.js?v=17';
+import { initAdmin, openAdminEntry } from './admin.js?v=17';
+import { CONFIG } from './config.js?v=17';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=17';
 
 const state = {
   settings: null,
@@ -270,7 +270,7 @@ async function renderApartment(id) {
 
   const place = [a.district, a.address].filter(Boolean).join(', ') || s.city;
   // Якщо в адресі вже є місто («м. Львів, ...»), місто з налаштувань не додаємо.
-  const hasCity = /(^|,\s*)(м\.|місто\s)/i.test(a.address);
+  const hasCity = /(^|,\s*)(м\.|місто\s|с\.|село\s|смт)|област/i.test(a.address);
   const mapQuery = (hasCity ? [a.address] : [s.city, a.address]).filter(Boolean).join(', ');
   const facts = [
     [ICONS.door, a.rooms === 0 ? 'Студія' : `${a.rooms} ${plural(a.rooms, ['кімната', 'кімнати', 'кімнат'])}`],
