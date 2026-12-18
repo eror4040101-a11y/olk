@@ -270,6 +270,7 @@ async function renderApartment(id) {
     [ICONS.users, `до ${a.guests} ${plural(a.guests, ['гостя', 'гостей', 'гостей'])}`],
     a.area ? [ICONS.ruler, `${a.area} м²`] : null,
     a.floor ? [ICONS.layers, `${a.floor} поверх`] : null,
+    a.min_nights > 1 ? [ICONS.lock, `від ${a.min_nights} ${plural(a.min_nights, ['ночі', 'ночей', 'ночей'])}`] : null,
   ].filter(Boolean);
 
   app.innerHTML = `
@@ -395,13 +396,15 @@ function openLightbox(photos, start) {
 // ---------------------------------------------------------------------
 function bookingHtml(a) {
   const today = todayISO();
+  const mn = a.min_nights || 1;
   const guests = Array.from({ length: Math.max(1, a.guests) }, (_, k) => k + 1);
   return `
     <div class="price-line"><b>${fmtPrice(a.price)}</b><span>/ доба</span></div>
+    ${mn > 1 ? `<p class="min-note">${ICONS.lock}<span>Мінімальний термін — ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}</span></p>` : ''}
     <form id="book-form" novalidate>
       <div class="row2">
         <label class="field"><span>Заїзд</span><input type="date" name="check_in" min="${today}" value="${today}" required></label>
-        <label class="field"><span>Виїзд</span><input type="date" name="check_out" min="${addDaysISO(today, 1)}" value="${addDaysISO(today, 1)}" required></label>
+        <label class="field"><span>Виїзд</span><input type="date" name="check_out" min="${addDaysISO(today, mn)}" value="${addDaysISO(today, mn)}" required></label>
       </div>
       <label class="field"><span>Гостей</span>
         <select name="guests">${guests.map((g) => `<option value="${g}" ${g === Math.min(2, a.guests) ? 'selected' : ''}>${g}</option>`).join('')}</select>
@@ -422,8 +425,9 @@ function bindBooking(a) {
   if (!form) return;
   const ci = form.check_in, co = form.check_out;
   const updateTotal = () => {
-    if (ci.value) co.min = addDaysISO(ci.value, 1);
-    if (ci.value && co.value && co.value <= ci.value) co.value = addDaysISO(ci.value, 1);
+    const mn = a.min_nights || 1;
+    if (ci.value) co.min = addDaysISO(ci.value, mn);
+    if (ci.value && co.value && nightsBetween(ci.value, co.value) < mn) co.value = addDaysISO(ci.value, mn);
     const n = nightsBetween(ci.value, co.value);
     $('#total').innerHTML = n > 0
       ? `<span>${fmtPrice(a.price)} × ${n} ${plural(n, ['доба', 'доби', 'діб'])}</span><b>${fmtPrice(a.price * n)}</b>`
@@ -450,6 +454,8 @@ function bindBooking(a) {
       comment: form.comment.value.trim(),
     };
     if (!data.check_in || !data.check_out || nightsBetween(data.check_in, data.check_out) < 1) return fail('Оберіть дати заїзду та виїзду.');
+    const mn = a.min_nights || 1;
+    if (nightsBetween(data.check_in, data.check_out) < mn) return fail(`Мінімальний термін оренди — ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}.`);
     if (data.check_in < todayISO()) return fail('Дата заїзду вже минула.');
     if (!data.name) return fail("Вкажіть ваше ім'я.");
     const digits = data.phone.replace(/\D/g, '');

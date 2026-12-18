@@ -56,8 +56,11 @@ create table if not exists public.apartments (
   photos      text[] not null default '{}',
   published   boolean not null default true,
   sort        int not null default 0,
+  min_nights  int not null default 1 check (min_nights between 1 and 60),
   created_at  timestamptz not null default now()
 );
+-- для баз, створених раніше:
+alter table public.apartments add column if not exists min_nights int not null default 1 check (min_nights between 1 and 60);
 
 -- ---------- Заявки на бронювання ----------------------------------------
 create table if not exists public.bookings (

@@ -259,6 +259,7 @@ function editApt(body, apt) {
           <label class="field"><span>Гостей до</span><input name="guests" type="number" min="1" max="30" inputmode="numeric"></label>
           <label class="field"><span>Поверх</span><input name="floor" type="number" min="-2" max="100" inputmode="numeric"></label>
           <label class="field"><span>Площа, м²</span><input name="area" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span>Мінімум ночей</span><input name="min_nights" type="number" min="1" max="60" inputmode="numeric"></label>
         </div>
         <label class="field"><span>Опис</span>
           <textarea name="description" rows="6" maxlength="3000" placeholder="Що є в квартирі, що поруч, умови заселення"></textarea></label>
@@ -293,6 +294,7 @@ function editApt(body, apt) {
   form.guests.value = a.guests;
   form.floor.value = a.floor ?? '';
   form.area.value = a.area ?? '';
+  form.min_nights.value = a.min_nights || 1;
   form.description.value = a.description;
   form.am_extra.value = extra.join(', ');
   form.published.checked = a.published;
@@ -378,6 +380,7 @@ function editApt(body, apt) {
       guests: Math.min(30, Math.max(1, Math.round(num(form.guests.value) ?? 2))),
       floor: num(form.floor.value) == null ? null : Math.round(num(form.floor.value)),
       area: num(form.area.value),
+      min_nights: Math.min(60, Math.max(1, Math.round(num(form.min_nights.value) ?? 1))),
       description: form.description.value.trim(),
       amenities: [
         ...$$('input[name=am]:checked', form).map((c) => c.value),

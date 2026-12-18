@@ -35,6 +35,7 @@ const APT_DEFAULTS = {
   photos: [],
   published: true,
   sort: 0,
+  min_nights: 1,
 };
 const APT_FIELDS = Object.keys(APT_DEFAULTS);
 
@@ -46,6 +47,7 @@ export const normApt = (a = {}) => ({
   price: Number(a.price) || 0,
   rooms: a.rooms == null ? 1 : Number(a.rooms),
   guests: Number(a.guests) || 2,
+  min_nights: Math.max(1, Number(a.min_nights) || 1),
   amenities: Array.isArray(a.amenities) ? a.amenities : [],
   photos: Array.isArray(a.photos) ? a.photos : [],
 });
@@ -198,10 +200,19 @@ const remote = {
   },
   async saveApartment(a) {
     const c = await sb();
+    const save = async (row) => {
+      if (a.id) return c.from('apartments').update(row).eq('id', a.id).select().single();
+      const { count } = await c.from('apartments').select('id', { count: 'exact', head: true });
+      return c.from('apartments').insert({ ...row, sort: count || 0 }).select().single();
+    };
     const row = pick(normApt(a), APT_FIELDS);
-    if (a.id) return normApt(ok(await c.from('apartments').update(row).eq('id', a.id).select().single()));
-    const { count } = await c.from('apartments').select('id', { count: 'exact', head: true });
-    return normApt(ok(await c.from('apartments').insert({ ...row, sort: count || 0 }).select().single()));
+    let res = await save(row);
+    // База ще без колонки min_nights (див. README): зберігаємо без неї.
+    if (res.error && /min_nights/.test(res.error.message)) {
+      const { min_nights, ...rest } = row;
+      res = await save(rest);
+    }
+    return normApt(ok(res));
   },
   async deleteApartment(id) {
     const c = await sb();

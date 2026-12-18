@@ -713,3 +713,5 @@ body.story-mode main { margin-top: -72px; }
   .st-shade { background: linear-gradient(0deg, rgba(8,8,10,.88) 0%, rgba(8,8,10,.35) 55%, rgba(8,8,10,.1) 100%); }
   .catalog-head { padding-top: 56px; }
 }
+.min-note { display: flex; align-items: center; gap: 8px; margin: -8px 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
+.min-note .ic { width: 16px; height: 16px; }
