@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=10';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=11';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -57,12 +57,27 @@ export function storyHtml(state) {
 
   return `
   <div class="story" id="story">
+    <section class="st-intro" id="st-intro">
+      <div class="st-pin">
+        <img class="st-photo" id="st-photo" src="${esc(photos[0])}" alt="">
+        <div class="st-door left" id="st-door-l"></div>
+        <div class="st-door right" id="st-door-r"></div>
+        <div class="st-logo" id="st-logo">
+          <div class="st-rope" id="st-rope"><span class="st-line"></span><div class="st-key" id="st-key">${KEY_SVG}</div></div>
+          <h1 class="st-name">${esc(s.site_name)}<b>.</b></h1>
+          <p class="st-sub">ПОДОБОВА ОРЕНДА${city}</p>
+        </div>
+        <p class="st-welcome" id="st-welcome">Ласкаво просимо<b>.</b></p>
+        <div class="st-hint" id="st-hint"><span></span>Гортайте</div>
+      </div>
+    </section>
+
     <section class="st-walk" id="st-walk" style="--n:${shots.length}">
       <div class="st-pin">
         ${shots.map((p, i) => `<img class="st-shot" data-i="${i}" src="${esc(p)}" alt="" ${i > 1 ? 'loading="lazy"' : ''}>`).join('')}
         <div class="st-shade"></div>
         <div class="st-cap">
-          <p class="st-eyebrow">${esc(s.site_name)}${city}</p>
+          <p class="st-eyebrow">Зайдіть всередину · ${esc(f.title)}</p>
           <div class="st-counter"><b id="st-num">0</b><span id="st-unit"></span></div>
           <p class="st-cap-text" id="st-text"></p>
         </div>
@@ -140,8 +155,7 @@ export function bindStory(state) {
   const smoothstep = (t) => t * t * (3 - 2 * t);
 
   const draw = () => {
-    // --- 1. ключ і двері (якщо заставка є в розмітці)
-    if (intro) {
+    // --- 1. ключ і двері
     const p = reduced ? 1 : smooth.intro;
     const drop = ease(seg(p, 0, 0.32));
     const turn = ease(seg(p, 0.32, 0.46));
@@ -156,28 +170,24 @@ export function bindStory(state) {
     welcome.style.opacity = seg(p, 0.78, 0.92);
     welcome.style.transform = `translate3d(0, ${(1 - seg(p, 0.78, 0.95)) * 40}px, 0)`;
     hint.style.opacity = 1 - seg(p, 0, 0.08);
-    }
 
     // --- 2. прогулянка: кожне наступне фото плавно проявляється й «наближається»,
     //        попереднє тим часом повільно відпливає вперед і темніє
     const n = shots.length;
     if (n) {
-      // t: 0 — перше фото, n-1 — останнє. Перехід до наступного фото
-      // починається з першого ж руху коліщатка, без «порожньої» прокрутки.
-      const t = Math.min(n - 1, smooth.walk * (n - 1) * 1.12);
-      const fade = 0.8; // яку частину кроку займає перетікання фото
+      const local = smooth.walk * n;
       shots.forEach((s, i) => {
-        const inT = i === 0 ? 1 : smoothstep(clamp((t - (i - 1)) / fade));
-        const outT = i === n - 1 ? 0 : smoothstep(clamp((t - i) / fade));
-        const life = clamp((t - (i - 1)) / 2);
+        const inT = i === 0 ? 1 : smoothstep(clamp((local - i + 0.55) / 0.65)); // проявлення
+        const outT = i === n - 1 ? 0 : smoothstep(clamp((local - i - 0.45) / 0.65)); // відхід
+        const life = clamp((local - i + 0.55) / 1.55); // повільний наїзд камери весь час, поки фото на екрані
         s.style.opacity = inT;
-        s.style.transform = `scale(${(1.14 - 0.1 * life + 0.05 * outT).toFixed(4)})`;
+        s.style.transform = `scale(${(1.16 - 0.1 * life + 0.06 * outT).toFixed(4)})`;
         s.style.filter = outT > 0.01 ? `brightness(${(1 - 0.35 * outT).toFixed(3)})` : '';
       });
-      const step = Math.min(n - 1, Math.floor(t + 0.45));
+      const step = Math.min(n - 1, Math.max(0, Math.round(local - 0.25)));
       const st = steps[step];
-      const k = step === 0 ? 1 : ease(clamp((t - step + 0.45) / 0.55));
-      num.textContent = fmtNum(Math.round(st.num * k));
+      const k = ease(clamp((local - step + 0.25) / 0.5));
+      num.textContent = fmtNum(Math.round(st.num * (step === 0 && local <= 0 ? 0 : k)));
       if (step !== lastStep) {
         lastStep = step;
         unit.textContent = st.unit;
@@ -198,7 +208,7 @@ export function bindStory(state) {
   let running = false;
   const loop = () => {
     if (!document.getElementById('story')) { running = false; return; }
-    const ti = intro ? progress(intro) : 0, tw = progress(walk);
+    const ti = progress(intro), tw = progress(walk);
     // 0.09 — наскільки швидко «доганяємо» прокрутку: менше = плавніше, але з більшою затримкою
     smooth.intro += (ti - smooth.intro) * 0.09;
     smooth.walk += (tw - smooth.walk) * 0.09;
@@ -213,7 +223,7 @@ export function bindStory(state) {
   };
   window.addEventListener('scroll', handler, { passive: true });
   window.addEventListener('resize', handler);
-  smooth.intro = intro ? progress(intro) : 0;
+  smooth.intro = progress(intro);
   smooth.walk = progress(walk);
   draw();
 

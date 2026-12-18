@@ -632,7 +632,7 @@ body.story-mode main { margin-top: -72px; }
 @keyframes stWheel { 0% { opacity: 0; transform: translateY(-4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
 
 /* 2. прогулянка квартирою */
-.st-walk { height: calc((var(--n) - 1) * 85vh + 100vh + 40vh); }
+.st-walk { height: calc(var(--n) * 100vh + 60vh); }
 .st-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
 .st-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,10,.82) 0%, rgba(8,8,10,.35) 45%, rgba(8,8,10,0) 70%), linear-gradient(0deg, rgba(8,8,10,.6), transparent 40%); }
 .st-cap { position: absolute; left: max(24px, 5vw); bottom: 14vh; max-width: min(560px, 86vw); z-index: 2; }
