@@ -1,12 +1,13 @@
-import { store } from './store.js?v=18';
+import { store } from './store.js?v=19';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=18';
-import { initAdmin, openAdminEntry } from './admin.js?v=18';
-import { CONFIG } from './config.js?v=18';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=18';
-import { legalHtml } from './legal.js?v=18';
+} from './utils.js?v=19';
+import { initAdmin, openAdminEntry } from './admin.js?v=19';
+import { CONFIG } from './config.js?v=19';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=19';
+import { legalHtml } from './legal.js?v=19';
+import { tourHtml, bindTour, unbindTour } from './tour.js?v=19';
 
 const state = {
   settings: null,
@@ -93,6 +94,7 @@ function currentAptId() {
 
 function render() {
   unbindStory();
+  unbindTour();
   document.body.classList.remove('story-mode');
   const legal = location.hash.match(/^#\/(terms|privacy)$/);
   if (legal) {
@@ -288,7 +290,8 @@ async function renderApartment(id) {
     a.min_nights > 1 ? [ICONS.lock, `від ${a.min_nights} ${plural(a.min_nights, ['ночі', 'ночей', 'ночей'])}`] : null,
   ].filter(Boolean);
 
-  app.innerHTML = `
+  const tour = tourHtml(a, place);
+  app.innerHTML = tour + `
     <a class="back" href="#/">${ICONS.back}<span>Усі квартири</span></a>
     <header class="apt-top">
       ${!a.published ? '<span class="tag warn">Приховано: гості цю квартиру не бачать</span>' : ''}
@@ -314,6 +317,7 @@ async function renderApartment(id) {
 
   bindGallery(a);
   bindBooking(a);
+  if (tour) { document.body.classList.add('story-mode'); bindTour(); }
 }
 
 /** Мозаїка фото на ПК; на телефоні — каруселька з гортанням пальцем. */
