@@ -1,7 +1,7 @@
 // Сторінки «Умови бронювання» (#/terms) і «Політика конфіденційності» (#/privacy).
 // Текст типовий для подобової оренди без онлайн-оплати. Перед запуском власник
 // має перевірити його під себе (ФОП, правила заселення, депозит).
-import { esc } from './utils.js?v=19';
+import { esc } from './utils.js?v=20';
 
 const contacts = (s) =>
   [s.phone && `телефоном ${esc(s.phone)}`, s.telegram && `у Telegram ${esc(s.telegram)}`, s.viber && `у Viber ${esc(s.viber)}`]

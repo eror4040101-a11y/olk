@@ -4,7 +4,7 @@
 //  Після туру йде звичайне оголошення. Потрібно щонайменше 2 фото.
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, ICONS } from './utils.js?v=19';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, ICONS } from './utils.js?v=20';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smoothstep = (t) => t * t * (3 - 2 * t);

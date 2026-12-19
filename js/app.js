@@ -1,13 +1,13 @@
-import { store } from './store.js?v=19';
+import { store } from './store.js?v=20';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=19';
-import { initAdmin, openAdminEntry } from './admin.js?v=19';
-import { CONFIG } from './config.js?v=19';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=19';
-import { legalHtml } from './legal.js?v=19';
-import { tourHtml, bindTour, unbindTour } from './tour.js?v=19';
+} from './utils.js?v=20';
+import { initAdmin, openAdminEntry } from './admin.js?v=20';
+import { CONFIG } from './config.js?v=20';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=20';
+import { legalHtml } from './legal.js?v=20';
+import { tourHtml, bindTour, unbindTour } from './tour.js?v=20';
 
 const state = {
   settings: null,
@@ -291,6 +291,7 @@ async function renderApartment(id) {
   ].filter(Boolean);
 
   const tour = tourHtml(a, place);
+  const others = state.apartments.filter((x) => x.id !== a.id && x.published !== false);
   app.innerHTML = tour + `
     <a class="back" href="#/">${ICONS.back}<span>Усі квартири</span></a>
     <header class="apt-top">
@@ -313,7 +314,11 @@ async function renderApartment(id) {
       <aside class="apt-side">
         <div class="book-card" id="book">${bookingHtml(a)}</div>
       </aside>
-    </div>`;
+    </div>
+    ${others.length ? `<section class="others">
+      <div class="results-head"><h2>Інші квартири <span class="count">${others.length}</span></h2></div>
+      <div class="grid">${others.map(cardHtml).join('')}</div>
+    </section>` : ''}`;
 
   bindGallery(a);
   bindBooking(a);

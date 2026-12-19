@@ -795,3 +795,5 @@ body.story-mode .footer { border-radius: 0; border-top: 1px solid rgba(255,255,2
   body.has-mobilebar .tr-cap { bottom: calc(176px + env(safe-area-inset-bottom)); }
   body.has-mobilebar .tr-intro { bottom: calc(176px + env(safe-area-inset-bottom)); }
 }
+.others { border-top: 1px solid var(--line); }
+.others .results-head { margin-top: 48px; }
