@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A-House Соколівка · будиночок з карпатським чаном</title>
+<meta name="description" content="Приватний A-будиночок з карпатським чаном біля озера. Соколівка, 70 км від Києва. Бронювання напряму, без авансу.">
+<meta name="theme-color" content="#14110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ah_01.jpg">
+<style>
+:root {
+  --bg: #14110e; --bg-2: #1c1814; --ink: #f3ede4; --ink-2: #c9bfb1; --muted: #8f8577;
+  --line: rgba(243, 237, 228, .14); --amber: #d49a5c;
+  --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+img { display: block; }
+
+/* ---------- шапка ---------- */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 20; height: 68px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 clamp(18px, 3vw, 40px);
+  background: linear-gradient(rgba(10, 8, 6, .55), transparent);
+  transition: background .4s;
+}
+.top.solid { background: var(--bg); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; white-space: nowrap; }
+.brand b { font: 600 22px/1 var(--serif); letter-spacing: .14em; }
+.brand span { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); }
+.nav { display: flex; gap: 26px; }
+.nav button { background: none; border: 0; padding: 6px 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+.nav button:hover, .nav button.on { color: var(--ink); border-color: var(--amber); }
+.book-btn {
+  flex: none; padding: 11px 20px; border: 1px solid var(--ink); background: transparent; border-radius: 2px;
+  font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s;
+}
+.book-btn:hover { background: var(--ink); color: var(--bg); }
+
+/* ---------- історія ---------- */
+.story { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.layer { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+.layer:first-child { opacity: 1; }
+.layer img { width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(10, 8, 6, .82) 0%, rgba(10, 8, 6, .25) 42%, rgba(10, 8, 6, 0) 62%), linear-gradient(90deg, rgba(10, 8, 6, .45), transparent 55%); }
+
+.intro { position: absolute; inset: 0; isolation: isolate; display: grid; place-items: center; text-align: center; padding: 0 20px; pointer-events: none; }
+.intro-in { transform: translateY(-4vh); }
+.intro::before { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(10, 8, 6, .45), transparent); z-index: -1; }
+.intro small { display: block; margin-bottom: 18px; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink-2); }
+.intro h1 { font: 500 clamp(64px, 15vw, 230px)/.9 var(--serif); letter-spacing: .08em; text-shadow: 0 2px 40px rgba(0, 0, 0, .35); }
+.intro p { margin-top: 22px; font: italic 500 clamp(20px, 2.4vw, 30px)/1.3 var(--serif); color: var(--ink); }
+.scroll-hint { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink-2); }
+.scroll-hint i { width: 1px; height: 46px; background: linear-gradient(var(--ink), transparent); animation: drop 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes drop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+.chap { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(96px, 15vh, 150px); max-width: min(620px, 88vw); pointer-events: none;
+  opacity: 0; transform: translateY(-14px); transition: opacity .22s ease, transform .3s ease; }
+.chap.on { opacity: 1; transform: none; transition: opacity .7s ease .22s, transform .9s cubic-bezier(.2, .7, .2, 1) .22s; }
+.chap:not(.on) { transform: translateY(-14px); }
+.chap .num { font-size: 12px; letter-spacing: .28em; color: var(--amber); }
+.chap h2 { margin-top: 10px; font: 500 clamp(46px, 7.4vw, 110px)/.95 var(--serif); letter-spacing: -.01em; }
+.chap h2 em { font-style: italic; }
+.chap p { margin-top: 16px; font-size: clamp(15px, 1.3vw, 18px); color: var(--ink-2); max-width: 460px; }
+
+.rail { position: absolute; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px); bottom: 34px; display: flex; gap: 6px; }
+.rail button { flex: 1; min-width: 0; background: none; border: 0; padding: 14px 0 0; text-align: left; position: relative; }
+.rail button::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.rail button i { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--ink); }
+.rail button span { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .3s; }
+.rail button.on span { color: var(--ink); }
+
+/* ---------- деталі ---------- */
+section.info { position: relative; z-index: 1; background: var(--bg); padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--amber); }
+.h { margin-top: 14px; font: 500 clamp(40px, 5.6vw, 76px)/1 var(--serif); }
+.h em { font-style: italic; }
+.lead { margin-top: 22px; max-width: 640px; font-size: 18px; color: var(--ink-2); }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--line); }
+.facts div { padding: 26px 20px 0 0; }
+.facts b { display: block; font: 300 clamp(38px, 4.2vw, 58px)/1 var(--sans); letter-spacing: -.03em; }
+.facts span { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); margin-top: clamp(72px, 9vw, 120px); }
+.prices { margin-top: 26px; border-top: 1px solid var(--line); }
+.prices div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.prices span { color: var(--ink-2); }
+.prices b { font: 300 26px/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+.note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.amen { margin-top: 26px; columns: 2; column-gap: 32px; list-style: none; }
+.amen li { break-inside: avoid; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
+
+.way { margin-top: clamp(72px, 9vw, 120px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.way figure { aspect-ratio: 4 / 3; overflow: hidden; }
+.way figure img { width: 100%; height: 100%; object-fit: cover; }
+.way ol { margin-top: 26px; list-style: none; counter-reset: s; }
+.way li { counter-increment: s; display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.way li::before { content: counter(s, decimal-leading-zero); font: italic 500 22px/1.2 var(--serif); color: var(--amber); }
+
+/* ---------- бронювання ---------- */
+section.book { background: var(--bg-2); padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px); }
+.book .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 96px); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; align-content: start; }
+label { display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+label.full { grid-column: 1 / -1; }
+input, select { width: 100%; min-height: 52px; padding: 0 16px; background: transparent; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); font: 16px var(--sans); color-scheme: dark; }
+input:focus, select:focus { outline: none; border-color: var(--ink); }
+select option { background: var(--bg-2); }
+.total { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.total b { font: 300 30px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+.submit { grid-column: 1 / -1; min-height: 56px; border: 0; border-radius: 2px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; transition: background .3s; }
+.submit:hover { background: var(--amber); }
+.form-note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.done { grid-column: 1 / -1; padding: 18px; border: 1px solid var(--amber); color: var(--ink); font-size: 15px; }
+
+footer { padding: 36px clamp(20px, 5vw, 72px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+footer a { text-decoration: none; color: var(--ink-2); }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .rail span { display: none !important; }
+  .rail button { padding-top: 0; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div { padding-bottom: 22px; }
+  .split, .way, .book .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .brand span { display: none; }
+  .book-btn { padding: 10px 14px; }
+  .amen { columns: 1; }
+  form { grid-template-columns: 1fr; }
+  .chap { bottom: 84px; }
+  .intro h1 { letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chap { transition: opacity .3s; transform: none; }
+  .scroll-hint i { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" id="brand"><b>A·HOUSE</b><span>Соколівка</span></a>
+  <nav class="nav" id="nav" aria-label="Розділи"></nav>
+  <a class="book-btn" href="#book">Забронювати</a>
+</header>
+
+<main>
+  <section class="story" id="story" aria-label="Огляд будиночка">
+    <div class="stage" id="stage">
+      <div id="layers"></div>
+      <div class="shade"></div>
+      <div class="intro" id="intro">
+        <div class="intro-in">
+          <small>Соколівка · 70 км від Києва</small>
+          <h1>A·HOUSE</h1>
+          <p>Будиночок з карпатським чаном біля озера</p>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint"><span>Гортайте</span><i></i></div>
+      <div id="chaps"></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <p class="kicker">Про будиночок</p>
+      <h2 class="h">Тиша, тепла вода<br><em>і нікого навколо</em></h2>
+      <p class="lead">Абсолютно новий A-подібний будиночок на власній огородженій ділянці. 30 хвилин автомобілем від метро «Теремки» рівною Одеською трасою, а до озера 50 метрів.</p>
+
+      <div class="facts">
+        <div><b>48</b><span>м² площі</span></div>
+        <div><b>4</b><span>гості</span></div>
+        <div><b>2 м</b><span>діаметр чану</span></div>
+        <div><b>50 м</b><span>до озера</span></div>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="kicker">Вартість</p>
+          <h3 class="h" style="font-size:clamp(34px,4vw,52px)">Ціни без сюрпризів</h3>
+          <div class="prices">
+            <div><span>Будні, пн–чт</span><b>4 500 грн</b></div>
+            <div><span>Вихідні, пт–нд</span><b>5 000 грн</b></div>
+            <div><span>Карпатський чан</span><b>2 500 грн</b></div>
+          </div>
+          <p class="note">Ціна за добу за весь будиночок. Бронювання без авансу. Можна з невеликою твариною до 10 кг за попереднім погодженням.</p>
+        </div>
+        <div>
+          <p class="kicker">Що є</p>
+          <h3 class="h" style="font-size:clamp(34px,4vw,52px)">Повна автономність</h3>
+          <ul class="amen">
+            <li>Карпатський чан з гідромасажем</li>
+            <li>LED-підсвітка чану</li>
+            <li>Власний генератор</li>
+            <li>Власна котельня</li>
+            <li>Підігрів підлоги</li>
+            <li>Кондиціонер</li>
+            <li>Wi‑Fi і телевізор</li>
+            <li>Кухня й кавомашина</li>
+            <li>Мангальна зона й тераса</li>
+            <li>Дитячий майданчик</li>
+            <li>Будиночок на дереві</li>
+            <li>Відеоспостереження</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="way">
+        <figure><img src="img/ah_09.jpg" alt="Подвір'я будиночка з мангальною зоною" loading="lazy"></figure>
+        <div>
+          <p class="kicker">Як доїхати</p>
+          <h3 class="h" style="font-size:clamp(34px,4vw,52px)">Година від міста</h3>
+          <ol>
+            <li>Від метро «Теремки» виїжджайте на Одеську трасу.</li>
+            <li>Близько 30 хвилин рівною дорогою до села Соколівка.</li>
+            <li>Точну адресу надсилаємо після підтвердження бронювання.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Бронювання</p>
+        <h2 class="h">Оберіть дати,<br><em>ми передзвонимо</em></h2>
+        <p class="lead">Без авансу і без комісій сервісів бронювання. Залиште заявку, і ми передзвонимо, щоб підтвердити вільні дати.</p>
+      </div>
+      <form id="form" novalidate>
+        <label>Заїзд<input type="date" name="in" required></label>
+        <label>Виїзд<input type="date" name="out" required></label>
+        <label>Гостей<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label>Чан<select name="chan" id="chan"><option value="0">Без чану</option><option value="2500" selected>З чаном, +2 500 грн</option></select></label>
+        <label>Ім'я<input name="name" required maxlength="80" autocomplete="name" placeholder="Як до вас звертатися"></label>
+        <label>Телефон<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+380"></label>
+        <div class="total"><span id="calc">Оберіть дати</span><b id="sum">0 грн</b></div>
+        <button class="submit" type="submit">Залишити заявку</button>
+        <p class="form-note">Оплата на місці. Надсилаючи заявку, ви погоджуєтесь з умовами бронювання.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="y"></span> A·House Соколівка</span>
+  <a href="https://t.me/web_sidep" target="_blank" rel="noopener">Демо-сайт · зроблено web_sidep</a>
+</footer>
+
+<script>
+// Розділи історії: фото, назва, підпис. Перший кадр — заставка з назвою.
+const CHAPTERS = [
+  { img: 'ah_01', nav: 'Головна', pos: '50% 60%' },
+  { img: 'ah_02', nav: 'Тераса', t: 'Тераса', em: 'і ділянка', p: 'Нова тераса на власній огородженій ділянці. Ранкова кава, вечірнє світло й жодних сусідів за стіною.', pos: '50% 70%' },
+  { img: 'ah_03', nav: 'Чан', t: 'Карпатський', em: 'чан', p: 'Два метри в діаметрі, аеро- і гідромасаж, LED-підсвітка.', pos: '50% 65%' },
+  { img: 'ah_04', nav: 'Вітальня', t: 'Вітальня', p: 'Скляна стіна до самого гребеня даху. Зранку будинок наповнюється світлом.', pos: '50% 55%' },
+  { img: 'ah_05', nav: 'Другий світ', t: 'Другий', em: 'світ', p: 'Висота під скат даху і сходи на мансарду. Простір, якого не чекаєш від невеликого будиночка.', pos: '50% 55%' },
+  { img: 'ah_06', nav: 'Кухня', t: 'Кухня', p: 'Нова техніка, кавомашина й круглий стіл на чотирьох. Усе, щоб готувати, а не їздити по кафе.', pos: '50% 60%' },
+  { img: 'ah_07', nav: 'Спальня', t: 'Спальня', em: 'під дахом', p: 'Велике ліжко в трикутнику скату й щільні штори, щоб виспатись після чану.', pos: '50% 60%' },
+  { img: 'ah_08', nav: 'Ванна', t: 'Ванна', p: 'Свіжий ремонт, душ і тепла підлога.', pos: '50% 40%' },
+  { img: 'ah_09', nav: 'Подвір\'я', t: 'Подвір\'я', p: 'Мангальна зона, газон і озеро за 50 метрів. Поруч дитячий майданчик і будиночок на дереві.', pos: '50% 60%' },
+  { img: 'ah_10', nav: 'Зима', t: 'Коли', em: 'падає сніг', p: 'Найкраще місце взимку: гаряча вода в чані, а навколо тиша і білий сніг.', pos: '50% 70%' },
+];
+
+const $ = (s) => document.querySelector(s);
+const N = CHAPTERS.length;
+const story = $('#story'), topbar = $('#top');
+story.style.height = `calc(${N} * 100svh)`;
+
+$('#layers').innerHTML = CHAPTERS.map((c, i) =>
+  `<div class="layer"><img src="img/${c.img}.jpg" alt="${c.t ? (c.t + ' ' + (c.em || '')).trim() : 'A-House Соколівка'}" style="object-position:${c.pos}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`).join('');
+$('#chaps').innerHTML = CHAPTERS.map((c, i) => i === 0 ? '<div></div>' :
+  `<div class="chap"><p class="num">${String(i).padStart(2, '0')} / ${String(N - 1).padStart(2, '0')}</p><h2>${c.t}${c.em ? ` <em>${c.em}</em>` : ''}</h2><p>${c.p}</p></div>`).join('');
+$('#rail').innerHTML = CHAPTERS.map((c) => `<button type="button"><i></i><span>${c.nav}</span></button>`).join('');
+$('#nav').innerHTML = [2, 3, 5, 6, 9].map((i) => `<button type="button" data-i="${i}">${CHAPTERS[i].nav}</button>`).join('');
+
+const layers = [...document.querySelectorAll('.layer')];
+const chaps = [...document.querySelectorAll('#chaps > div')];
+const railBtns = [...document.querySelectorAll('.rail button')];
+const navBtns = [...document.querySelectorAll('.nav button')];
+const intro = $('#intro'), hint = $('#hint');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Скільки прокрутки займає один розділ, і як перейти до розділу i.
+const vh = () => story.offsetHeight / N;
+const goTo = (i) => window.scrollTo({ top: story.offsetTop + i * vh() + 2, behavior: 'smooth' });
+railBtns.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+navBtns.forEach((b) => b.addEventListener('click', () => goTo(+b.dataset.i)));
+$('#brand').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => t * t * (3 - 2 * t);
+const FADE = 0.35; // яку частину розділу займає перехід до наступного фото
+
+let target = 0, pos = 0, active = -1;
+function read() { target = clamp((window.scrollY - story.offsetTop) / vh(), 0, N - 1); }
+
+function paint() {
+  layers.forEach((el, j) => {
+    const a = j === 0 ? 1 : ease(clamp((pos - j + FADE) / FADE));
+    el.style.opacity = a;
+    if (!reduce) el.style.transform = `scale(${(1.1 - 0.1 * clamp((pos - j + FADE) / (1 + FADE))).toFixed(4)})`;
+  });
+  const cur = clamp(Math.floor(pos + FADE / 2), 0, N - 1);
+  if (cur !== active) {
+    active = cur;
+    chaps.forEach((c, i) => c.classList.toggle('on', i === cur && i > 0));
+    railBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
+    navBtns.forEach((b) => b.classList.toggle('on', +b.dataset.i === cur));
+  }
+  railBtns.forEach((b, i) => { b.firstChild.style.width = `${clamp(pos - i + 1 - 0.0001) * 100}%`; });
+  const iv = 1 - clamp(pos / 0.45);
+  intro.style.opacity = iv; hint.style.opacity = iv;
+  intro.style.transform = reduce ? '' : `translateY(${(-pos * 60).toFixed(1)}px)`;
+  topbar.classList.toggle('solid', window.scrollY > story.offsetTop + story.offsetHeight - window.innerHeight + 40);
+}
+
+function loop() {
+  const d = target - pos;
+  pos = Math.abs(d) < 0.0005 || reduce ? target : pos + d * 0.12;
+  paint();
+  requestAnimationFrame(loop);
+}
+addEventListener('scroll', read, { passive: true });
+addEventListener('resize', read);
+read(); pos = target; loop();
+
+// ---------- розрахунок і заявка (демо: нікуди не надсилається) ----------
+const form = $('#form');
+const today = new Date().toISOString().slice(0, 10);
+form.in.min = today; form.out.min = today;
+const fmt = (n) => n.toLocaleString('uk-UA').replace(/\u00a0/g, ' ') + ' грн';
+function calc() {
+  const a = new Date(form.in.value), b = new Date(form.out.value);
+  if (form.in.value) form.out.min = form.in.value;
+  if (!(b > a)) { $('#calc').textContent = 'Оберіть дати'; $('#sum').textContent = '0 грн'; return; }
+  let sum = 0, n = 0;
+  for (const d = new Date(a); d < b; d.setDate(d.getDate() + 1), n++) sum += [5, 6, 0].includes(d.getDay()) ? 5000 : 4500;
+  const chan = +form.chan.value;
+  $('#calc').textContent = `${n} ${n === 1 ? 'доба' : n < 5 ? 'доби' : 'діб'}${chan ? ' + чан' : ''}`;
+  $('#sum').textContent = fmt(sum + chan);
+}
+form.addEventListener('input', calc);
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  form.querySelector('.done')?.remove();
+  form.insertAdjacentHTML('beforeend', '<p class="done">Це демо-версія сайту: заявка нікуди не надсилається. На робочому сайті вона одразу з\'являється в адмінці власника.</p>');
+});
+$('#y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
