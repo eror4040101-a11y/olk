@@ -1,11 +1,12 @@
-import { store } from './store.js?v=17';
+import { store } from './store.js?v=18';
 import {
   $, $$, esc, fmtPrice, plural, roomsLabel, toast, telHref, tgHref, viberHref, safeUrl, isHexColor,
   nightsBetween, todayISO, addDaysISO, placeholder, ICONS,
-} from './utils.js?v=17';
-import { initAdmin, openAdminEntry } from './admin.js?v=17';
-import { CONFIG } from './config.js?v=17';
-import { storyHtml, bindStory, unbindStory } from './story.js?v=17';
+} from './utils.js?v=18';
+import { initAdmin, openAdminEntry } from './admin.js?v=18';
+import { CONFIG } from './config.js?v=18';
+import { storyHtml, bindStory, unbindStory } from './story.js?v=18';
+import { legalHtml } from './legal.js?v=18';
 
 const state = {
   settings: null,
@@ -70,7 +71,7 @@ function applySettings() {
       </div>
       <div class="footer-contacts">${contactButtons(s)}</div>
     </div>
-    <div class="wrap footer-bottom muted">© ${year} ${esc(s.site_name)}</div>`;
+    <div class="wrap footer-bottom muted"><span>© ${year} ${esc(s.site_name)}</span><nav class="footer-legal"><a href="#/terms">Умови бронювання</a><a href="#/privacy">Політика конфіденційності</a></nav></div>`;
 }
 
 function contactButtons(s, big = false) {
@@ -93,6 +94,13 @@ function currentAptId() {
 function render() {
   unbindStory();
   document.body.classList.remove('story-mode');
+  const legal = location.hash.match(/^#\/(terms|privacy)$/);
+  if (legal) {
+    app.innerHTML = legalHtml(legal[1], state.settings);
+    document.title = `${legal[1] === 'terms' ? 'Умови бронювання' : 'Політика конфіденційності'} · ${state.settings.site_name}`;
+    renderMobileBar(null);
+    return;
+  }
   const id = currentAptId();
   if (id) renderApartment(id);
   else renderCatalog();
@@ -105,7 +113,7 @@ function render() {
 function renderCatalog() {
   const s = state.settings;
   const f = state.filters;
-  document.title = s.city ? `${s.site_name} — ${s.city}` : s.site_name;
+  document.title = s.city ? `${s.site_name} · ${s.city}` : s.site_name;
 
   const districts = [...new Set(state.apartments.map((a) => a.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk'));
   if (f.district && !districts.includes(f.district)) f.district = '';
@@ -266,7 +274,7 @@ async function renderApartment(id) {
       <p class="muted">Можливо, її вже зняли з оренди.</p><a class="btn primary" href="#/">До всіх квартир</a></div>`;
     return;
   }
-  document.title = `${a.title} — ${s.site_name}`;
+  document.title = `${a.title} · ${s.site_name}`;
 
   const place = [a.district, a.address].filter(Boolean).join(', ') || s.city;
   // Якщо в адресі вже є місто («м. Львів, ...»), місто з налаштувань не додаємо.
@@ -407,7 +415,7 @@ function bookingHtml(a) {
   const guests = Array.from({ length: Math.max(1, a.guests) }, (_, k) => k + 1);
   return `
     <div class="price-line"><b>${fmtPrice(a.price)}</b><span>/ доба</span></div>
-    ${mn > 1 ? `<p class="min-note">${ICONS.lock}<span>Мінімальний термін — ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}</span></p>` : ''}
+    ${mn > 1 ? `<p class="min-note">${ICONS.lock}<span>Мінімальний термін: ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}</span></p>` : ''}
     <form id="book-form" novalidate>
       <div class="row2">
         <label class="field"><span>Заїзд</span><input type="date" name="check_in" min="${today}" value="${today}" required></label>
@@ -424,6 +432,7 @@ function bookingHtml(a) {
       <p class="error" id="book-err" hidden></p>
       <button class="btn primary block" type="submit">Залишити заявку</button>
       <p class="small muted center">Оплата зараз не потрібна. Ми зателефонуємо, щоб підтвердити бронювання.</p>
+      <p class="small muted center consent">Надсилаючи заявку, ви погоджуєтесь з <a href="#/terms">умовами бронювання</a> і <a href="#/privacy">політикою конфіденційності</a>.</p>
     </form>`;
 }
 
@@ -462,7 +471,7 @@ function bindBooking(a) {
     };
     if (!data.check_in || !data.check_out || nightsBetween(data.check_in, data.check_out) < 1) return fail('Оберіть дати заїзду та виїзду.');
     const mn = a.min_nights || 1;
-    if (nightsBetween(data.check_in, data.check_out) < mn) return fail(`Мінімальний термін оренди — ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}.`);
+    if (nightsBetween(data.check_in, data.check_out) < mn) return fail(`Мінімальний термін оренди: ${mn} ${plural(mn, ['ніч', 'ночі', 'ночей'])}.`);
     if (data.check_in < todayISO()) return fail('Дата заїзду вже минула.');
     if (!data.name) return fail("Вкажіть ваше ім'я.");
     const digits = data.phone.replace(/\D/g, '');

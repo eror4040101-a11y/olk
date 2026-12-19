@@ -1,12 +1,12 @@
 // Адмінка: відкривається після N натискань на лого + пароль.
 // Права перевіряє сервер (Supabase RLS), прихований вхід — лише для зручності.
 
-import { store, isDemo, normApt } from './store.js?v=17';
-import { CONFIG } from './config.js?v=17';
+import { store, isDemo, normApt } from './store.js?v=18';
+import { CONFIG } from './config.js?v=18';
 import {
   $, $$, esc, fmtPrice, plural, toast, modal, safeUrl, isHexColor, telHref, fmtDate, fmtDateTime,
   nightsBetween, placeholder, ICONS,
-} from './utils.js?v=17';
+} from './utils.js?v=18';
 
 const AMENITIES = [
   'Wi‑Fi', 'Кондиціонер', 'Світло під час відключень', 'Пральна машина', 'Кухня', 'Бойлер',
@@ -236,7 +236,7 @@ function editApt(body, apt) {
 
       <section class="ed-sec">
         <h4>Фото</h4>
-        <p class="small muted">Перше фото — головне, воно показується в каталозі. Можна вибрати кілька фото одразу.</p>
+        <p class="small muted">Перше фото головне: воно показується в каталозі. Можна вибрати кілька фото одразу.</p>
         <div class="ph-grid" id="ph-grid"></div>
         <label class="btn upload">${ICONS.upload}<span>Додати фото</span>
           <input type="file" accept="image/*" multiple hidden id="ph-input"></label>

@@ -2,9 +2,9 @@
 //  - remote: Supabase (справжній сайт);
 //  - local:  localStorage (демо-режим, коли база ще не підключена).
 
-import { CONFIG } from './config.js?v=17';
-import { DEMO_SETTINGS, DEMO_APARTMENTS } from './demo-data.js?v=17';
-import { resizeImage, blobToDataURL, uid } from './utils.js?v=17';
+import { CONFIG } from './config.js?v=18';
+import { DEMO_SETTINGS, DEMO_APARTMENTS } from './demo-data.js?v=18';
+import { resizeImage, blobToDataURL, uid } from './utils.js?v=18';
 
 export const isDemo = !(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 

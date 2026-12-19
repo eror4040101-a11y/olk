@@ -6,7 +6,7 @@
 //  Вмикається в js/config.js: STORY: true
 // =====================================================================
 
-import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=17';
+import { esc, fmtNum, fmtPrice, plural, safeUrl, telHref, ICONS } from './utils.js?v=18';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -87,7 +87,7 @@ export function storyHtml(state) {
   <div class="story story-end">
     <section class="st-stats" id="st-stats">
       <div><b data-count="${list.length}">0</b><span>${plural(list.length, ['квартира', 'квартири', 'квартир'])}</span></div>
-      <div><b data-count="${minPrice}">0</b><span>грн / доба — від</span></div>
+      <div><b data-count="${minPrice}">0</b><span>грн / доба, від</span></div>
       <div><b data-count="${list.reduce((n, a) => n + a.photos.length, 0)}">0</b><span>справжніх фото</span></div>
       <div><b data-count="${allAmen.length}">0</b><span>зручностей</span></div>
     </section>
