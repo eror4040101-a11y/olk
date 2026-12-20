@@ -1,0 +1,5567 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F7F5F0">
+
+    <title>Lumière Beauty Space | Салон краси на Оболоні, Київ</title>
+
+    <meta
+        name="description"
+        content="Манікюр, педикюр, брови, вії, стрижки, фарбування та косметологія на Оболоні. Lumière Beauty Space, Київ. Онлайн-запис."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="preload"
+        as="image"
+        href="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+        imagesrcset="
+            https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w,
+            https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1600&amp;q=85 1600w,
+            https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=2200&amp;q=85 2200w
+        "
+        imagesizes="100vw"
+    >
+
+    <style>
+        /* =========================================
+           DESIGN SYSTEM
+        ========================================= */
+
+        :root {
+            --paper: #f7f5f0;
+            --sand: #e8e1d7;
+            --sand-light: #f0ece5;
+            --ink: #302923;
+            --muted: #6d6259;
+            --accent: #73533e;
+            --white: #fffdf8;
+
+            --line: rgba(48, 41, 35, .22);
+            --line-light: rgba(255, 253, 248, .32);
+
+            --serif: "Cormorant Garamond", Georgia, serif;
+            --sans: "Manrope", Arial, sans-serif;
+
+            --gutter: clamp(22px, 6.25vw, 112px);
+            --section: clamp(86px, 11vw, 180px);
+
+            --ease: cubic-bezier(.22, 1, .36, 1);
+            --ease-soft: cubic-bezier(.65, 0, .35, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        body.menu-open,
+        body.dialog-open {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        figure,
+        blockquote,
+        ul,
+        ol {
+            margin: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--serif);
+            font-weight: 400;
+            line-height: .99;
+            letter-spacing: -.045em;
+        }
+
+        h2 {
+            font-size: clamp(48px, 7.35vw, 112px);
+        }
+
+        h3 {
+            font-size: clamp(30px, 3.25vw, 52px);
+        }
+
+        em {
+            font-weight: 400;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        button,
+        a,
+        input,
+        select {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .4;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        svg {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        :focus-visible {
+            outline: 2px solid #a36a39;
+            outline-offset: 6px;
+        }
+
+        .hero :focus-visible,
+        .site-header:not(.is-scrolled) :focus-visible,
+        .dark-section :focus-visible {
+            outline-color: #fff;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 1000;
+            left: 16px;
+            top: 16px;
+            padding: 14px 24px;
+            color: var(--white);
+            background: var(--ink);
+            transform: translateY(-160%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .container {
+            width: min(100% - var(--gutter) * 2, 1550px);
+            margin-inline: auto;
+        }
+
+        .section-pad {
+            padding-block: var(--section);
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-family: var(--sans);
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 29px;
+            height: 1px;
+            background: currentColor;
+            opacity: .65;
+        }
+
+        .section-number {
+            font-size: 11px;
+            letter-spacing: .12em;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .section-copy {
+            color: var(--muted);
+            font-size: clamp(14px, 1.12vw, 17px);
+            line-height: 1.85;
+            max-width: 350px;
+        }
+
+        .section-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: clamp(38px, 6vw, 86px);
+        }
+
+        .section-heading h2 {
+            margin-top: 20px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 38px;
+            min-height: 60px;
+            padding: 18px 25px;
+            background: var(--ink);
+            color: var(--white);
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .025em;
+            line-height: 1.2;
+            transition:
+                background-color .35s,
+                color .35s,
+                border-color .35s,
+                transform .3s var(--ease);
+        }
+
+        .button svg {
+            width: 23px;
+            height: 18px;
+            transition: transform .45s var(--ease);
+        }
+
+        .button:active {
+            transform: scale(.975);
+        }
+
+        .button-light {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .button-outline {
+            background: transparent;
+            border-color: var(--line);
+            color: var(--ink);
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            padding-block: 7px;
+            border-bottom: 1px solid currentColor;
+            font-size: 13px;
+            font-weight: 600;
+            transition: opacity .3s;
+        }
+
+        .text-link svg {
+            width: 18px;
+            height: 18px;
+            transition: transform .4s var(--ease);
+        }
+
+        .round-control {
+            display: inline-grid;
+            place-items: center;
+            width: 49px;
+            height: 49px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            transition:
+                background-color .35s,
+                color .35s,
+                transform .35s var(--ease);
+        }
+
+        .round-control svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .round-control:active {
+            transform: scale(.92);
+        }
+
+        .controls {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .image-frame {
+            position: relative;
+            overflow: hidden;
+            background: var(--sand);
+        }
+
+        .image-frame img {
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.73) sepia(.09);
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .site-header {
+            position: fixed;
+            z-index: 100;
+            inset: 0 0 auto;
+            color: var(--white);
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+            opacity: 0;
+            transition: opacity .4s;
+        }
+
+        .site-header.is-scrolled,
+        .site-header.is-open {
+            color: var(--ink);
+        }
+
+        .site-header.is-scrolled::before,
+        .site-header.is-open::before {
+            opacity: 1;
+        }
+
+        .header-inner {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            border-bottom: 1px solid var(--line-light);
+            transition: border-color .35s;
+        }
+
+        .is-scrolled .header-inner,
+        .is-open .header-inner {
+            border-color: transparent;
+        }
+
+        .brand {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 33px;
+            letter-spacing: -.055em;
+        }
+
+        .brand-sub {
+            margin-top: 5px;
+            font-size: 7px;
+            font-weight: 500;
+            letter-spacing: .31em;
+            text-transform: uppercase;
+        }
+
+        .desktop-nav,
+        .header-cta {
+            display: none;
+        }
+
+        .desktop-nav a {
+            position: relative;
+            padding: 12px 0;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .desktop-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 7px;
+            width: 100%;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .45s var(--ease);
+        }
+
+        .menu-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .menu-icon {
+            position: relative;
+            display: block;
+            width: 26px;
+            height: 16px;
+        }
+
+        .menu-icon::before,
+        .menu-icon::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            width: 26px;
+            height: 1px;
+            background: currentColor;
+            transition: transform .45s var(--ease);
+        }
+
+        .menu-icon::before {
+            top: 4px;
+        }
+
+        .menu-icon::after {
+            bottom: 4px;
+        }
+
+        .is-open .menu-icon::before {
+            transform: translateY(3.5px) rotate(45deg);
+        }
+
+        .is-open .menu-icon::after {
+            transform: translateY(-3.5px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            z-index: 90;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 110px var(--gutter) 42px;
+            overflow-y: auto;
+            background: var(--paper);
+            color: var(--ink);
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-15px);
+            transition:
+                opacity .4s,
+                transform .5s var(--ease),
+                visibility .5s;
+        }
+
+        .mobile-menu.is-open {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu nav a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-block: 13px;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--serif);
+            font-size: clamp(32px, 9vw, 55px);
+            line-height: 1.1;
+            letter-spacing: -.035em;
+        }
+
+        .mobile-menu nav small {
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: .1em;
+        }
+
+        .mobile-menu-bottom {
+            display: grid;
+            gap: 20px;
+            margin-top: 34px;
+        }
+
+        .mobile-menu-bottom p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            min-height: 720px;
+            min-height: max(690px, 100svh);
+            background: #211d1a;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-media {
+            position: absolute;
+            z-index: -3;
+            inset: -5% 0;
+            overflow: hidden;
+        }
+
+        .hero-media img {
+            height: 100%;
+            object-fit: cover;
+            object-position: 52% 39%;
+            filter: saturate(.65) sepia(.14) brightness(.89);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            inset: 0;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(18, 15, 13, .44) 0%,
+                    rgba(18, 15, 13, .05) 27%,
+                    rgba(18, 15, 13, .2) 45%,
+                    rgba(18, 15, 13, .77) 100%
+                );
+        }
+
+        .hero-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-top: 130px;
+            padding-bottom: 34px;
+        }
+
+        .hero-content {
+            position: relative;
+            padding-bottom: 65px;
+        }
+
+        .hero .eyebrow {
+            margin-bottom: 19px;
+            font-size: 10px;
+            letter-spacing: .15em;
+        }
+
+        .hero h1 {
+            display: block;
+            width: fit-content;
+            margin-left: -.045em;
+            font-size: clamp(81px, 22.4vw, 150px);
+            line-height: .87;
+            letter-spacing: -.065em;
+            font-weight: 400;
+        }
+
+        .hero-brand-sub {
+            display: block;
+            width: fit-content;
+            margin-top: 13px;
+            margin-left: 3px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .44em;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            max-width: 330px;
+            margin-top: 26px;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .hero .button {
+            width: min(100%, 242px);
+            margin-top: 28px;
+        }
+
+        .hero-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 17px;
+            border-top: 1px solid var(--line-light);
+            font-size: 11px;
+            letter-spacing: .025em;
+        }
+
+        .hero-bottom a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 38px;
+        }
+
+        .hero-bottom svg {
+            width: 16px;
+            height: 20px;
+        }
+
+        .hero-hours {
+            display: none;
+        }
+
+        .hero-scroll svg {
+            animation: scrollArrow 2.8s var(--ease) infinite;
+        }
+
+        @keyframes scrollArrow {
+            0%, 100% {
+                transform: translateY(-2px);
+            }
+
+            50% {
+                transform: translateY(4px);
+            }
+        }
+
+        @keyframes heroEnter {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation: heroEnter 1s var(--ease) both;
+        }
+
+        .hero-content > :nth-child(1) {
+            animation-delay: .08s;
+        }
+
+        .hero-content > :nth-child(2) {
+            animation-delay: .16s;
+        }
+
+        .hero-content > :nth-child(3) {
+            animation-delay: .24s;
+        }
+
+        .hero-content > :nth-child(4) {
+            animation-delay: .32s;
+        }
+
+        .hero-content > :nth-child(5) {
+            animation-delay: .4s;
+        }
+
+        /* =========================================
+           SERVICES
+        ========================================= */
+
+        .services-layout {
+            display: grid;
+            gap: 48px;
+        }
+
+        .services-intro h2 {
+            margin-top: 22px;
+        }
+
+        .services-intro .section-copy {
+            margin-top: 25px;
+        }
+
+        .services-note {
+            display: none;
+        }
+
+        .service-group {
+            border-top: 1px solid var(--line);
+        }
+
+        .service-group:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .accordion-trigger {
+            display: grid;
+            grid-template-columns: 24px 1fr 30px;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 84px;
+            padding: 19px 0;
+            text-align: left;
+        }
+
+        .accordion-index {
+            font-family: var(--sans);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .05em;
+            color: var(--muted);
+        }
+
+        .accordion-title {
+            font-family: var(--serif);
+            font-size: clamp(27px, 5.6vw, 42px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -.04em;
+        }
+
+        .accordion-icon {
+            position: relative;
+            width: 26px;
+            height: 26px;
+            justify-self: end;
+        }
+
+        .accordion-icon::before,
+        .accordion-icon::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            width: 18px;
+            height: 1px;
+            background: currentColor;
+            transition: transform .5s var(--ease);
+        }
+
+        .accordion-icon::after {
+            transform: rotate(90deg);
+        }
+
+        .accordion-trigger[aria-expanded="true"] .accordion-icon::after {
+            transform: rotate(0);
+        }
+
+        .accordion-trigger[aria-expanded="true"] .accordion-title {
+            font-style: italic;
+        }
+
+        .accordion-content {
+            padding-bottom: 25px;
+            transform-origin: top;
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto 28px;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 75px;
+            padding-block: 14px;
+            border-top: 1px solid rgba(48, 41, 35, .12);
+            text-align: left;
+        }
+
+        .service-row:first-child {
+            border-top: 0;
+        }
+
+        .service-name {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .service-duration {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .service-price {
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .service-row svg {
+            justify-self: end;
+            width: 20px;
+            height: 20px;
+            transition: transform .4s var(--ease);
+        }
+
+        .service-disclaimer {
+            margin-top: 24px;
+            max-width: 450px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        /* =========================================
+           MASTERS
+        ========================================= */
+
+        .masters {
+            background: var(--sand-light);
+        }
+
+        .masters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px 14px;
+        }
+
+        .master:nth-child(even) {
+            transform: translateY(30px);
+        }
+
+        .master-picture {
+            aspect-ratio: 3 / 4.25;
+        }
+
+        .master-picture img {
+            transition: transform 1.15s var(--ease);
+        }
+
+        .master:nth-child(1) img {
+            object-position: 50% 42%;
+        }
+
+        .master:nth-child(2) img {
+            object-position: 50% 35%;
+        }
+
+        .master:nth-child(3) img {
+            object-position: 50% 39%;
+        }
+
+        .master:nth-child(4) img {
+            object-position: 50% 42%;
+        }
+
+        .master-info {
+            padding-top: 16px;
+        }
+
+        .master-info h3 {
+            font-size: clamp(28px, 3vw, 46px);
+        }
+
+        .master-specialty {
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .master-experience {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .master-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 13px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .master-action svg {
+            width: 14px;
+            height: 14px;
+            transition: transform .4s var(--ease);
+        }
+
+        /* =========================================
+           PORTFOLIO
+        ========================================= */
+
+        .portfolio {
+            overflow: hidden;
+        }
+
+        .portfolio-header {
+            margin-bottom: 36px;
+        }
+
+        .portfolio-header h2 {
+            margin-top: 22px;
+        }
+
+        .portfolio-header .controls {
+            display: none;
+        }
+
+        .portfolio-track {
+            display: flex;
+            gap: clamp(15px, 2.1vw, 32px);
+            overflow-x: auto;
+            padding-inline: var(--gutter);
+            padding-bottom: 4px;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: var(--gutter);
+            scrollbar-width: none;
+            overscroll-behavior-inline: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .portfolio-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .work {
+            flex: 0 0 80vw;
+            min-width: 0;
+            scroll-snap-align: start;
+        }
+
+        .work-picture {
+            aspect-ratio: 4 / 5;
+        }
+
+        .work-picture img {
+            transition: transform 1s var(--ease);
+        }
+
+        .work figcaption {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding-top: 17px;
+        }
+
+        .work figcaption strong {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -.035em;
+        }
+
+        .work figcaption span {
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .portfolio-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 33px;
+        }
+
+        .portfolio-progress {
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+            overflow: hidden;
+        }
+
+        .portfolio-progress span {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: var(--ink);
+            transform: scaleX(.2);
+            transform-origin: left;
+        }
+
+        .portfolio-count {
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .08em;
+        }
+
+        /* =========================================
+           REVIEWS
+        ========================================= */
+
+        .reviews {
+            background: var(--sand);
+            overflow: hidden;
+        }
+
+        .reviews-inner {
+            display: grid;
+            gap: 42px;
+        }
+
+        .reviews-heading h2 {
+            margin-top: 22px;
+            font-size: clamp(44px, 5.5vw, 86px);
+        }
+
+        .demo-caption {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .review-display {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .review-slide {
+            min-height: 275px;
+        }
+
+        .review-mark {
+            display: block;
+            height: 48px;
+            font-family: var(--serif);
+            font-size: 89px;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--accent);
+        }
+
+        .review-slide blockquote {
+            font-family: var(--serif);
+            font-size: clamp(30px, 3.45vw, 55px);
+            font-weight: 400;
+            line-height: 1.13;
+            letter-spacing: -.035em;
+        }
+
+        .review-author {
+            margin-top: 28px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .review-service {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .review-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .review-counter {
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .08em;
+        }
+
+        /* =========================================
+           STICKY INTERIOR STORY
+        ========================================= */
+
+        .story {
+            position: relative;
+            height: 290vh;
+            height: 290svh;
+            background: #332c26;
+            color: var(--white);
+        }
+
+        .story-sticky {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: flex-end;
+            height: 100vh;
+            height: 100svh;
+            min-height: 520px;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .story-photo {
+            position: absolute;
+            z-index: -3;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.07);
+            transition:
+                opacity 1s var(--ease-soft),
+                transform 1.7s var(--ease);
+        }
+
+        .story-photo.is-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .story-photo img {
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(.65) sepia(.15);
+        }
+
+        .story-sticky::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(26, 20, 16, .36),
+                    rgba(26, 20, 16, .08) 28%,
+                    rgba(26, 20, 16, .25) 50%,
+                    rgba(26, 20, 16, .79)
+                );
+        }
+
+        .story-top {
+            position: absolute;
+            top: max(105px, 13vh);
+            left: var(--gutter);
+            right: var(--gutter);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .story-main {
+            padding-bottom: clamp(44px, 9vh, 110px);
+        }
+
+        .story-texts {
+            position: relative;
+            display: grid;
+        }
+
+        .story-text {
+            grid-area: 1 / 1;
+            align-self: end;
+            max-width: 880px;
+            opacity: 0;
+            transform: translateY(25px);
+            transition:
+                opacity .5s,
+                transform .75s var(--ease);
+        }
+
+        .story-text.is-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: .18s;
+        }
+
+        .story-text h2 {
+            font-size: clamp(50px, 7.6vw, 118px);
+            line-height: .94;
+        }
+
+        .story-text p {
+            max-width: 365px;
+            margin-top: 24px;
+            font-size: clamp(14px, 1.25vw, 18px);
+            line-height: 1.7;
+        }
+
+        .story-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            margin-top: 42px;
+        }
+
+        .story-progress {
+            display: flex;
+            gap: 6px;
+            width: min(58%, 360px);
+        }
+
+        .story-step {
+            position: relative;
+            flex: 1;
+            height: 2px;
+            background: rgba(255, 255, 255, .35);
+        }
+
+        .story-step::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--white);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .75s var(--ease);
+        }
+
+        .story-step.is-active::after {
+            transform: scaleX(1);
+        }
+
+        .story-skip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            font-size: 12px;
+        }
+
+        .story-skip svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* =========================================
+           BOOKING
+        ========================================= */
+
+        .booking-layout {
+            display: grid;
+            gap: 48px;
+        }
+
+        .booking-heading h2 {
+            margin-top: 22px;
+        }
+
+        .booking-heading .section-copy {
+            margin-top: 25px;
+        }
+
+        .booking-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 5px;
+        }
+
+        .booking-form {
+            min-width: 0;
+        }
+
+        .booking-fields {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 28px 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .055em;
+            color: var(--muted);
+        }
+
+        .field label span {
+            margin-right: 7px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-width: 0;
+            min-height: 52px;
+            margin: 0;
+            padding: 9px 0 13px;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            border-radius: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.45;
+            outline: none;
+            transition: border-color .3s;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--ink);
+            box-shadow: 0 1px 0 var(--ink);
+        }
+
+        .field input::placeholder {
+            color: #786f68;
+            opacity: 1;
+        }
+
+        .field input[type="date"] {
+            appearance: none;
+            -webkit-appearance: none;
+            text-align: left;
+        }
+
+        .field input::-webkit-date-and-time-value {
+            text-align: left;
+        }
+
+        .field input[type="date"]::-webkit-calendar-picker-indicator {
+            opacity: .7;
+            cursor: pointer;
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap select {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 29px;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .select-wrap svg {
+            position: absolute;
+            top: 50%;
+            right: 3px;
+            width: 17px;
+            height: 17px;
+            transform: translateY(-60%);
+            pointer-events: none;
+        }
+
+        .booking-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 35px;
+            padding: 19px 0;
+            border-block: 1px solid var(--line);
+        }
+
+        .booking-summary span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .booking-summary strong {
+            white-space: nowrap;
+            font-family: var(--serif);
+            font-size: 29px;
+            font-weight: 500;
+            letter-spacing: -.035em;
+        }
+
+        .form-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 24px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .form-consent input {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin: 1px 0 0;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .inline-link {
+            display: inline;
+            text-align: left;
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 25px;
+            min-height: 65px;
+        }
+
+        .form-note {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .form-error {
+            margin-top: 18px;
+            color: #883c28;
+            font-size: 13px;
+        }
+
+        .booking-success {
+            padding-block: 25px;
+        }
+
+        .success-icon {
+            display: grid;
+            place-items: center;
+            width: 65px;
+            height: 65px;
+            margin-bottom: 28px;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+        }
+
+        .success-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .booking-success h3 {
+            font-size: clamp(44px, 5vw, 75px);
+        }
+
+        .booking-success > p {
+            margin-top: 20px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .success-details {
+            display: grid;
+            gap: 13px;
+            margin-block: 30px;
+            padding-block: 24px;
+            border-block: 1px solid var(--line);
+        }
+
+        .success-details div {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .success-details dt {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .success-details dd {
+            margin: 0;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           CONTACTS
+        ========================================= */
+
+        .contacts {
+            background: var(--sand-light);
+        }
+
+        .contacts-layout {
+            display: grid;
+            gap: 45px;
+        }
+
+        .contacts-info h2 {
+            margin-top: 22px;
+            font-size: clamp(49px, 6.2vw, 95px);
+        }
+
+        .contacts-list {
+            display: grid;
+            gap: 25px;
+            margin-top: 39px;
+        }
+
+        .contact-item {
+            display: grid;
+            gap: 7px;
+        }
+
+        .contact-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .contact-item p,
+        .contact-item > a {
+            width: fit-content;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .contact-item small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 25px;
+            margin-top: 28px;
+        }
+
+        .socials a {
+            font-size: 13px;
+        }
+
+        .map-frame {
+            position: relative;
+            min-height: 360px;
+            background: var(--sand);
+            overflow: hidden;
+        }
+
+        .map-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: saturate(.48) sepia(.08);
+        }
+
+        .map-link {
+            position: absolute;
+            z-index: 1;
+            right: 15px;
+            bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-height: 50px;
+            padding: 13px 18px;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .map-link svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding-top: 65px;
+            padding-bottom: 115px;
+        }
+
+        .footer-top {
+            display: grid;
+            gap: 35px;
+            padding-bottom: 50px;
+        }
+
+        .footer-brand {
+            width: fit-content;
+            margin-left: -.035em;
+            font-family: var(--serif);
+            font-size: clamp(76px, 15vw, 215px);
+            font-weight: 400;
+            line-height: .85;
+            letter-spacing: -.065em;
+        }
+
+        .footer-top p {
+            max-width: 250px;
+            color: #d8cec4;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 21px;
+            padding-top: 27px;
+            border-top: 1px solid var(--line-light);
+            color: #e2d9cf;
+            font-size: 11px;
+        }
+
+        .footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+        }
+
+        .footer-legal button {
+            text-align: left;
+            font-size: 11px;
+        }
+
+        .back-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 35px;
+        }
+
+        .back-top svg {
+            width: 15px;
+            height: 15px;
+            transform: rotate(180deg);
+        }
+
+        /* =========================================
+           MOBILE FIXED CTA
+        ========================================= */
+
+        .mobile-booking {
+            position: fixed;
+            z-index: 70;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+            background: var(--paper);
+            border-top: 1px solid var(--line);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(105%);
+            transition:
+                opacity .35s,
+                transform .5s var(--ease),
+                visibility .5s;
+        }
+
+        .mobile-booking.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-booking .button {
+            width: 100%;
+            min-height: 51px;
+            padding-block: 14px;
+        }
+
+        /* =========================================
+           LEGAL DIALOG
+        ========================================= */
+
+        .legal-dialog {
+            position: fixed;
+            max-width: min(600px, calc(100% - 32px));
+            width: 100%;
+            max-height: 85svh;
+            margin: auto;
+            padding: clamp(25px, 4vw, 50px);
+            border: 0;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-y: auto;
+        }
+
+        .legal-dialog::backdrop {
+            background: rgba(28, 23, 19, .65);
+        }
+
+        .legal-dialog[open] {
+            animation: heroEnter .5s var(--ease);
+        }
+
+        .dialog-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 27px;
+        }
+
+        .dialog-top h2 {
+            font-size: clamp(35px, 5vw, 52px);
+        }
+
+        .dialog-close {
+            display: grid;
+            place-items: center;
+            flex: 0 0 40px;
+            height: 40px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+        }
+
+        .dialog-close svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .legal-dialog p {
+            margin-top: 16px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* =========================================
+           SCROLL REVEAL
+        ========================================= */
+
+        .reveal-ready {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                transform 1.05s var(--ease),
+                opacity .85s var(--ease);
+            transition-delay: var(--delay, 0ms);
+        }
+
+        .reveal-ready.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           HOVER
+        ========================================= */
+
+        @media (hover: hover) and (pointer: fine) {
+            .button:hover {
+                background: var(--accent);
+                color: var(--white);
+                border-color: var(--accent);
+            }
+
+            .button-light:hover {
+                background: var(--sand);
+                color: var(--ink);
+                border-color: var(--sand);
+            }
+
+            .button:hover svg,
+            .text-link:hover svg,
+            .master-action:hover svg {
+                transform: translateX(5px);
+            }
+
+            .button-outline:hover {
+                background: var(--ink);
+                color: var(--white);
+                border-color: var(--ink);
+            }
+
+            .desktop-nav a:hover::after {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+
+            .round-control:not(:disabled):hover {
+                background: var(--ink);
+                color: var(--white);
+            }
+
+            .service-row:hover svg {
+                transform: translate(3px, -3px);
+            }
+
+            .service-row:hover .service-name,
+            .accordion-trigger:hover {
+                color: var(--accent);
+            }
+
+            .master:hover .master-picture img,
+            .work:hover .work-picture img {
+                transform: scale(1.055);
+            }
+
+            .footer-legal button:hover,
+            .back-top:hover,
+            .text-link:hover {
+                opacity: .65;
+            }
+        }
+
+        /* =========================================
+           TABLET
+        ========================================= */
+
+        @media (min-width: 650px) {
+            .section-heading {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+
+            .section-heading .section-copy {
+                max-width: 265px;
+                padding-bottom: 6px;
+            }
+
+            .header-inner {
+                min-height: 84px;
+            }
+
+            .brand-name {
+                font-size: 38px;
+            }
+
+            .brand-sub {
+                font-size: 8px;
+            }
+
+            .hero {
+                min-height: max(760px, 100svh);
+            }
+
+            .hero-media {
+                left: 10%;
+            }
+
+            .hero-media img {
+                object-position: 55% 40%;
+            }
+
+            .hero::before {
+                background:
+                    linear-gradient(
+                        90deg,
+                        #211d1a 0%,
+                        rgba(33, 29, 26, .88) 15%,
+                        rgba(33, 29, 26, .42) 42%,
+                        rgba(33, 29, 26, .04) 80%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        rgba(20, 16, 13, .4),
+                        transparent 25%,
+                        rgba(20, 16, 13, .08) 65%,
+                        rgba(20, 16, 13, .55)
+                    );
+            }
+
+            .hero-inner {
+                justify-content: center;
+                position: relative;
+                padding-top: 90px;
+                padding-bottom: 85px;
+            }
+
+            .hero-content {
+                padding-bottom: 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(125px, 17vw, 260px);
+            }
+
+            .hero-brand-sub {
+                margin-top: 18px;
+                margin-left: 6px;
+                font-size: 14px;
+                letter-spacing: .51em;
+            }
+
+            .hero .eyebrow {
+                margin-bottom: 27px;
+                font-size: 11px;
+            }
+
+            .hero-description {
+                margin-top: 36px;
+                font-size: 17px;
+                max-width: 380px;
+            }
+
+            .hero .button {
+                margin-top: 34px;
+            }
+
+            .hero-bottom {
+                position: absolute;
+                bottom: 27px;
+                left: 0;
+                right: 0;
+                font-size: 12px;
+            }
+
+            .hero-hours {
+                display: block;
+            }
+
+            .accordion-trigger {
+                grid-template-columns: 35px 1fr 36px;
+                min-height: 101px;
+                gap: 15px;
+            }
+
+            .accordion-content {
+                padding-left: 50px;
+                padding-bottom: 32px;
+            }
+
+            .service-row {
+                grid-template-columns: minmax(0, 1fr) auto 36px;
+                gap: 20px;
+            }
+
+            .service-name,
+            .service-price {
+                font-size: 15px;
+            }
+
+            .service-duration {
+                font-size: 12px;
+            }
+
+            .masters-grid {
+                gap: 55px 26px;
+            }
+
+            .master:nth-child(even) {
+                transform: translateY(50px);
+            }
+
+            .master-info {
+                padding-top: 21px;
+            }
+
+            .master-specialty {
+                font-size: 14px;
+            }
+
+            .master-experience,
+            .master-action {
+                font-size: 13px;
+            }
+
+            .portfolio-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                margin-bottom: 52px;
+            }
+
+            .portfolio-header .controls {
+                display: flex;
+                padding-bottom: 5px;
+            }
+
+            .portfolio-footer .controls {
+                display: none;
+            }
+
+            .work {
+                flex-basis: 49vw;
+            }
+
+            .work figcaption strong {
+                font-size: 33px;
+            }
+
+            .work figcaption span {
+                font-size: 12px;
+            }
+
+            .review-slide {
+                min-height: 250px;
+            }
+
+            .story-top {
+                top: 15vh;
+            }
+
+            .story-bottom {
+                margin-top: 54px;
+            }
+
+            .booking-fields {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 32px;
+            }
+
+            .field-wide {
+                grid-column: 1 / -1;
+            }
+
+            .contact-item p,
+            .contact-item > a {
+                font-size: 17px;
+            }
+
+            .map-frame {
+                min-height: 470px;
+            }
+
+            .footer-top {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+
+            .footer-top p {
+                padding-bottom: 4px;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        /* =========================================
+           DESKTOP
+        ========================================= */
+
+        @media (min-width: 960px) {
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: clamp(21px, 2.7vw, 48px);
+            }
+
+            .menu-toggle,
+            .mobile-menu,
+            .mobile-booking {
+                display: none;
+            }
+
+            .header-inner {
+                min-height: 94px;
+            }
+
+            .header-cta {
+                display: inline-flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 22px;
+                min-height: 45px;
+                padding: 12px 18px;
+                border: 1px solid currentColor;
+                font-size: 12px;
+                font-weight: 500;
+                transition: background-color .35s, color .35s;
+            }
+
+            .header-cta svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .header-cta:hover {
+                background: var(--paper);
+                border-color: var(--paper);
+                color: var(--ink);
+            }
+
+            .is-scrolled .header-cta:hover {
+                background: var(--ink);
+                border-color: var(--ink);
+                color: var(--paper);
+            }
+
+            .hero-media {
+                left: 22%;
+            }
+
+            .hero-media img {
+                object-position: 52% 39%;
+            }
+
+            .hero::before {
+                background:
+                    linear-gradient(
+                        90deg,
+                        #211d1a 0%,
+                        #211d1a 22%,
+                        rgba(33, 29, 26, .76) 34%,
+                        rgba(33, 29, 26, .18) 62%,
+                        rgba(33, 29, 26, .03) 100%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        rgba(20, 16, 13, .35),
+                        transparent 22%,
+                        transparent 65%,
+                        rgba(20, 16, 13, .48)
+                    );
+            }
+
+            .hero h1 {
+                font-size: clamp(150px, 15.8vw, 275px);
+            }
+
+            .hero-content {
+                margin-top: 36px;
+            }
+
+            .hero-bottom {
+                bottom: 31px;
+            }
+
+            .services-layout {
+                grid-template-columns: .83fr 1.17fr;
+                gap: clamp(50px, 7vw, 125px);
+                align-items: start;
+            }
+
+            .services-intro {
+                position: sticky;
+                top: 140px;
+            }
+
+            .services-intro h2 {
+                font-size: clamp(68px, 6.7vw, 108px);
+            }
+
+            .services-note {
+                display: block;
+                margin-top: 55px;
+                max-width: 260px;
+                padding-top: 18px;
+                border-top: 1px solid var(--line);
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.8;
+            }
+
+            .accordion-trigger {
+                min-height: 112px;
+            }
+
+            .accordion-title {
+                font-size: clamp(33px, 3.1vw, 50px);
+            }
+
+            .masters-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: clamp(18px, 2.2vw, 37px);
+            }
+
+            .masters {
+                padding-bottom: calc(var(--section) + 58px);
+            }
+
+            .master:nth-child(even) {
+                transform: translateY(62px);
+            }
+
+            .master-info h3 {
+                font-size: clamp(31px, 3vw, 49px);
+            }
+
+            .section-heading .section-copy {
+                max-width: 330px;
+            }
+
+            .portfolio-header {
+                margin-bottom: 65px;
+            }
+
+            .work {
+                flex-basis: min(31vw, 500px);
+            }
+
+            .work:nth-child(even) {
+                padding-top: 55px;
+            }
+
+            .work:nth-child(even) .work-picture {
+                aspect-ratio: 4 / 4.65;
+            }
+
+            .work figcaption strong {
+                font-size: clamp(28px, 2.5vw, 40px);
+            }
+
+            .portfolio-footer {
+                margin-top: 55px;
+            }
+
+            .reviews-inner {
+                grid-template-columns: .8fr 1.2fr;
+                gap: 9vw;
+            }
+
+            .review-mark {
+                height: 60px;
+                font-size: 110px;
+            }
+
+            .review-slide {
+                min-height: 330px;
+            }
+
+            .booking-layout {
+                grid-template-columns: .83fr 1.17fr;
+                gap: clamp(60px, 9vw, 145px);
+                align-items: start;
+            }
+
+            .booking-heading {
+                position: sticky;
+                top: 140px;
+            }
+
+            .booking-heading h2 {
+                font-size: clamp(64px, 6.4vw, 102px);
+            }
+
+            .booking-form {
+                padding-top: 5px;
+            }
+
+            .contacts-layout {
+                grid-template-columns: .85fr 1.15fr;
+                gap: 7vw;
+                align-items: stretch;
+            }
+
+            .contacts-info {
+                padding-block: 30px;
+            }
+
+            .map-frame {
+                min-height: 580px;
+            }
+
+            .map-link {
+                right: 25px;
+                bottom: 32px;
+            }
+
+            .footer {
+                padding-bottom: 40px;
+                padding-top: 92px;
+            }
+
+            .footer-top {
+                padding-bottom: 67px;
+            }
+
+            .footer-brand {
+                font-size: clamp(128px, 14.5vw, 240px);
+            }
+        }
+
+        @media (min-width: 1770px) {
+            .portfolio-track {
+                padding-inline: calc((100vw - 1550px) / 2);
+                scroll-padding-inline: calc((100vw - 1550px) / 2);
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 21.5vw;
+            }
+
+            .hero-bottom {
+                font-size: 10px;
+            }
+
+            .accordion-title {
+                font-size: 25px;
+            }
+
+            .service-row {
+                gap: 8px;
+            }
+
+            .service-price,
+            .service-name {
+                font-size: 12px;
+            }
+
+            .master-action {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) {
+            .hero {
+                min-height: 690px;
+            }
+
+            .story-sticky {
+                min-height: 100svh;
+            }
+
+            .story-top {
+                top: 85px;
+            }
+
+            .story-text h2 {
+                font-size: 50px;
+            }
+
+            .story-main {
+                padding-bottom: 20px;
+            }
+
+            .story-bottom {
+                margin-top: 20px;
+            }
+        }
+
+        /* =========================================
+           REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .reveal-ready {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-media {
+                transform: none !important;
+            }
+
+            .story {
+                height: auto;
+            }
+
+            .story-sticky {
+                position: relative;
+                height: min(900px, 100svh);
+            }
+
+            .story-photo {
+                transform: none;
+            }
+
+            .story-text {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+    <!-- Reusable SVG icons -->
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style="position:absolute;overflow:hidden"
+    >
+        <symbol id="icon-arrow" viewBox="0 0 28 20">
+            <path
+                d="M1 10h25M18 2l8 8-8 8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </symbol>
+
+        <symbol id="icon-up-right" viewBox="0 0 24 24">
+            <path
+                d="M5 19 19 5M5 5h14v14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </symbol>
+
+        <symbol id="icon-down" viewBox="0 0 24 24">
+            <path
+                d="M12 2v19M5 14l7 7 7-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </symbol>
+
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+            <path
+                d="m5 9 7 7 7-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </symbol>
+
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path
+                d="M5 5l14 14M19 5 5 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+            />
+        </symbol>
+
+        <symbol id="icon-check" viewBox="0 0 32 32">
+            <path
+                d="m5 17 7 7L27 8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </symbol>
+    </svg>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+
+            <a href="#home" class="brand" aria-label="Lumière Beauty Space, на головну">
+                <span class="brand-name">Lumière</span>
+                <span class="brand-sub">Beauty Space</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Основна навігація">
+                <a href="#services">Послуги й ціни</a>
+                <a href="#masters">Майстри</a>
+                <a href="#portfolio">Роботи</a>
+                <a href="#space">Простір</a>
+                <a href="#contacts">Контакти</a>
+            </nav>
+
+            <a href="#booking" class="header-cta">
+                Записатися
+                <svg aria-hidden="true">
+                    <use href="#icon-up-right"></use>
+                </svg>
+            </a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+            >
+                <span id="menuLabel">Меню</span>
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+
+    <div
+        class="mobile-menu"
+        id="mobileMenu"
+        aria-hidden="true"
+        inert
+    >
+        <nav aria-label="Мобільна навігація">
+            <a href="#services">Послуги й ціни <small>01</small></a>
+            <a href="#masters">Майстри <small>02</small></a>
+            <a href="#portfolio">Роботи <small>03</small></a>
+            <a href="#reviews">Відгуки <small>04</small></a>
+            <a href="#space">Простір <small>05</small></a>
+            <a href="#contacts">Контакти <small>06</small></a>
+        </nav>
+
+        <div class="mobile-menu-bottom">
+            <p>Київ, Оболонь<br>Щодня з 09:00 до 20:00</p>
+
+            <a href="#booking" class="button">
+                Записатися
+                <svg aria-hidden="true">
+                    <use href="#icon-arrow"></use>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="hero dark-section" id="home" aria-labelledby="heroTitle">
+
+            <div class="hero-media" id="heroMedia">
+                <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+                    srcset="
+                        https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w,
+                        https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1600&amp;q=85 1600w,
+                        https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=2200&amp;q=85 2200w
+                    "
+                    sizes="100vw"
+                    width="1600"
+                    height="2000"
+                    alt="Портрет жінки з природним макіяжем у м'якому світлі"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </div>
+
+            <div class="container hero-inner">
+                <div class="hero-content">
+
+                    <p class="eyebrow">Салон краси · Київ, Оболонь</p>
+
+                    <h1 id="heroTitle">Lumière</h1>
+
+                    <p class="hero-brand-sub">Beauty Space</p>
+
+                    <p class="hero-description">
+                        Волосся, нігті, брови й догляд за шкірою.
+                        Усе в одному місці, у вашому ритмі.
+                    </p>
+
+                    <a href="#booking" class="button button-light">
+                        Записатися
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+                    </a>
+
+                </div>
+
+                <div class="hero-bottom">
+                    <a href="#contacts">Оболонська набережна, 15</a>
+
+                    <span class="hero-hours">Щодня · 09:00–20:00</span>
+
+                    <a href="#services" class="hero-scroll">
+                        Послуги й ціни
+                        <svg aria-hidden="true">
+                            <use href="#icon-down"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SERVICES
+        ====================================== -->
+
+        <section
+            class="services section-pad"
+            id="services"
+            aria-labelledby="servicesTitle"
+        >
+            <div class="container services-layout">
+
+                <div class="services-intro" data-reveal>
+                    <p class="eyebrow">01 / Послуги</p>
+
+                    <h2 id="servicesTitle">
+                        Що зробимо<br>
+                        <em>сьогодні?</em>
+                    </h2>
+
+                    <p class="section-copy">
+                        Оберіть послугу, щоб одразу перейти до запису.
+                        Час і вартість вказані поруч.
+                    </p>
+
+                    <p class="services-note">
+                        Не впевнені, який догляд обрати?
+                        Розкажіть про свої побажання майстру перед процедурою.
+                    </p>
+                </div>
+
+                <div data-reveal style="--delay:100ms">
+                    <div class="services-list" id="servicesList"></div>
+
+                    <p class="service-disclaimer">
+                        Остаточну вартість узгоджуємо до початку процедури.
+                        Вона залежить від довжини волосся, матеріалів
+                        і складності роботи.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================
+             MASTERS
+        ====================================== -->
+
+        <section
+            class="masters section-pad"
+            id="masters"
+            aria-labelledby="mastersTitle"
+        >
+            <div class="container">
+
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <p class="eyebrow">02 / Команда</p>
+
+                        <h2 id="mastersTitle">
+                            Знайдіть свого<br>
+                            <em>майстра</em>
+                        </h2>
+                    </div>
+
+                    <p class="section-copy">
+                        Перед першим візитом обговоримо, що вам подобається,
+                        а що точно не хочеться змінювати.
+                    </p>
+                </div>
+
+                <div class="masters-grid">
+
+                    <article class="master">
+                        <div data-reveal>
+                            <div class="master-picture image-frame">
+                                <img
+                                    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=650&amp;h=870&amp;q=80"
+                                    width="650"
+                                    height="870"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="Олена, майстриня манікюру та педикюру"
+                                >
+                            </div>
+
+                            <div class="master-info">
+                                <h3>Олена</h3>
+                                <p class="master-specialty">Манікюр і педикюр</p>
+                                <p class="master-experience">6 років досвіду</p>
+
+                                <button
+                                    type="button"
+                                    class="master-action"
+                                    data-master="olena"
+                                    aria-label="Записатися до Олени"
+                                >
+                                    Записатися
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-up-right"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="master">
+                        <div data-reveal style="--delay:100ms">
+                            <div class="master-picture image-frame">
+                                <img
+                                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=650&amp;h=870&amp;q=80"
+                                    width="650"
+                                    height="870"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="Софія, стилістка з брів і вій"
+                                >
+                            </div>
+
+                            <div class="master-info">
+                                <h3>Софія</h3>
+                                <p class="master-specialty">Брови й вії</p>
+                                <p class="master-experience">5 років досвіду</p>
+
+                                <button
+                                    type="button"
+                                    class="master-action"
+                                    data-master="sofia"
+                                    aria-label="Записатися до Софії"
+                                >
+                                    Записатися
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-up-right"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="master">
+                        <div data-reveal style="--delay:180ms">
+                            <div class="master-picture image-frame">
+                                <img
+                                    src="https://images.unsplash.com/photo-1763385230031-ea852e0858cd?auto=format&amp;fit=crop&amp;w=650&amp;h=870&amp;q=80"
+                                    width="650"
+                                    height="870"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="Марія, перукарка та колористка"
+                                >
+                            </div>
+
+                            <div class="master-info">
+                                <h3>Марія</h3>
+                                <p class="master-specialty">Стрижки й фарбування</p>
+                                <p class="master-experience">9 років досвіду</p>
+
+                                <button
+                                    type="button"
+                                    class="master-action"
+                                    data-master="maria"
+                                    aria-label="Записатися до Марії"
+                                >
+                                    Записатися
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-up-right"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="master">
+                        <div data-reveal style="--delay:260ms">
+                            <div class="master-picture image-frame">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&amp;fit=crop&amp;w=650&amp;h=870&amp;q=80"
+                                    width="650"
+                                    height="870"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="Анна, спеціалістка з догляду за шкірою"
+                                >
+                            </div>
+
+                            <div class="master-info">
+                                <h3>Анна</h3>
+                                <p class="master-specialty">Косметологія</p>
+                                <p class="master-experience">7 років досвіду</p>
+
+                                <button
+                                    type="button"
+                                    class="master-action"
+                                    data-master="anna"
+                                    aria-label="Записатися до Анни"
+                                >
+                                    Записатися
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-up-right"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             PORTFOLIO
+        ====================================== -->
+
+        <section
+            class="portfolio section-pad"
+            id="portfolio"
+            aria-labelledby="portfolioTitle"
+        >
+            <div class="container portfolio-header" data-reveal>
+                <div>
+                    <p class="eyebrow">03 / Портфоліо</p>
+
+                    <h2 id="portfolioTitle">
+                        Відтінки<br>
+                        <em>й деталі</em>
+                    </h2>
+                </div>
+
+                <div class="controls">
+                    <button
+                        type="button"
+                        class="round-control portfolio-prev"
+                        aria-label="Попереднє фото"
+                        aria-controls="portfolioTrack"
+                    >
+                        <svg aria-hidden="true" style="transform:rotate(180deg)">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="round-control portfolio-next"
+                        aria-label="Наступне фото"
+                        aria-controls="portfolioTrack"
+                    >
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="portfolio-track"
+                id="portfolioTrack"
+                tabindex="0"
+                role="region"
+                aria-label="Галерея робіт, горизонтальне гортання"
+            >
+
+                <figure class="work">
+                    <div class="work-picture image-frame">
+                        <img
+                            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=850&amp;h=1060&amp;q=80"
+                            width="850"
+                            height="1060"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Доглянуті руки з акуратним манікюром"
+                        >
+                    </div>
+                    <figcaption>
+                        <strong>Тонке покриття</strong>
+                        <span>Манікюр</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="work">
+                    <div class="work-picture image-frame">
+                        <img
+                            src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=850&amp;h=1060&amp;q=80"
+                            width="850"
+                            height="1060"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Робота перукаря з довгим волоссям"
+                        >
+                    </div>
+                    <figcaption>
+                        <strong>М'яка форма</strong>
+                        <span>Волосся</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="work">
+                    <div class="work-picture image-frame">
+                        <img
+                            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=850&amp;h=1060&amp;q=80"
+                            width="850"
+                            height="1060"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Косметологічна процедура для шкіри обличчя"
+                        >
+                    </div>
+                    <figcaption>
+                        <strong>Делікатний догляд</strong>
+                        <span>Шкіра</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="work">
+                    <div class="work-picture image-frame">
+                        <img
+                            src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=850&amp;h=1060&amp;q=80"
+                            width="850"
+                            height="1060"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Манікюр із доглянутою формою нігтів"
+                        >
+                    </div>
+                    <figcaption>
+                        <strong>Чиста лінія</strong>
+                        <span>Манікюр</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="work">
+                    <div class="work-picture image-frame">
+                        <img
+                            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=850&amp;h=1060&amp;q=80"
+                            width="850"
+                            height="1060"
+                            loading="lazy"
+                            decoding="async"
+                            alt="Догляд за волоссям у салоні краси"
+                        >
+                    </div>
+                    <figcaption>
+                        <strong>Легка укладка</strong>
+                        <span>Волосся</span>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+            <div class="container portfolio-footer">
+                <span class="portfolio-count" id="portfolioCount">
+                    01 / 05
+                </span>
+
+                <div class="portfolio-progress" aria-hidden="true">
+                    <span id="portfolioProgress"></span>
+                </div>
+
+                <div class="controls">
+                    <button
+                        type="button"
+                        class="round-control portfolio-prev"
+                        aria-label="Попереднє фото"
+                        aria-controls="portfolioTrack"
+                    >
+                        <svg aria-hidden="true" style="transform:rotate(180deg)">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="round-control portfolio-next"
+                        aria-label="Наступне фото"
+                        aria-controls="portfolioTrack"
+                    >
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             REVIEWS
+        ====================================== -->
+
+        <section
+            class="reviews section-pad"
+            id="reviews"
+            aria-labelledby="reviewsTitle"
+        >
+            <div class="container reviews-inner">
+
+                <div class="reviews-heading" data-reveal>
+                    <p class="eyebrow">04 / Відгуки</p>
+
+                    <h2 id="reviewsTitle">
+                        Що кажуть<br>
+                        <em>після візиту</em>
+                    </h2>
+
+                    <p class="demo-caption">
+                        Приклади відгуків для демонстраційного сайту.
+                    </p>
+                </div>
+
+                <div class="review-display" data-reveal style="--delay:100ms">
+
+                    <div
+                        id="reviewSlide"
+                        class="review-slide"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
+                        <span class="review-mark" aria-hidden="true">“</span>
+
+                        <blockquote id="reviewText">
+                            Попросила залишити довжину й трохи освіжити форму.
+                            Марія саме так і зробила. Вдома волосся теж
+                            лягає гарно, навіть без укладки.
+                        </blockquote>
+
+                        <p class="review-author" id="reviewAuthor">Катерина</p>
+                        <p class="review-service" id="reviewService">
+                            Стрижка · Марія
+                        </p>
+                    </div>
+
+                    <div class="review-bottom">
+                        <span class="review-counter" id="reviewCounter">
+                            01 / 04
+                        </span>
+
+                        <div class="controls">
+                            <button
+                                type="button"
+                                class="round-control"
+                                id="reviewPrev"
+                                aria-label="Попередній відгук"
+                                aria-controls="reviewSlide"
+                            >
+                                <svg aria-hidden="true" style="transform:rotate(180deg)">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="round-control"
+                                id="reviewNext"
+                                aria-label="Наступний відгук"
+                                aria-controls="reviewSlide"
+                            >
+                                <svg aria-hidden="true">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             STICKY INTERIOR
+        ====================================== -->
+
+        <section
+            class="story dark-section"
+            id="space"
+            aria-label="Інтер'єр та атмосфера салону"
+        >
+            <div class="story-sticky" id="storySticky">
+
+                <div class="story-photo is-active">
+                    <img
+                        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1900&amp;q=82"
+                        srcset="
+                            https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=900&amp;q=78 900w,
+                            https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1900&amp;q=82 1900w
+                        "
+                        sizes="100vw"
+                        width="1900"
+                        height="1267"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Світла зала салону з великими дзеркалами та кріслами"
+                    >
+                </div>
+
+                <div class="story-photo" aria-hidden="true">
+                    <img
+                        src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&amp;fit=crop&amp;w=1900&amp;q=82"
+                        srcset="
+                            https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&amp;fit=crop&amp;w=900&amp;q=78 900w,
+                            https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&amp;fit=crop&amp;w=1900&amp;q=82 1900w
+                        "
+                        sizes="100vw"
+                        width="1900"
+                        height="1267"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Зона для стрижок і догляду за волоссям"
+                    >
+                </div>
+
+                <div class="story-photo" aria-hidden="true">
+                    <img
+                        src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=1900&amp;q=82"
+                        srcset="
+                            https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=900&amp;q=78 900w,
+                            https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=1900&amp;q=82 1900w
+                        "
+                        sizes="100vw"
+                        width="1900"
+                        height="1267"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Інтер'єр салону краси з теплим освітленням"
+                    >
+                </div>
+
+                <div class="story-top">
+                    <p class="eyebrow">05 / Наш простір</p>
+                    <span class="section-number" id="storyCount">01 / 03</span>
+                </div>
+
+                <div class="container story-main">
+
+                    <div class="story-texts">
+
+                        <div class="story-text is-active">
+                            <h2>
+                                Світло.<br>
+                                <em>І трохи тиші.</em>
+                            </h2>
+
+                            <p>
+                                Великі дзеркала, теплі відтінки й достатньо
+                                простору, щоб видихнути після дороги.
+                            </p>
+                        </div>
+
+                        <div class="story-text" aria-hidden="true">
+                            <h2>
+                                Кава вже<br>
+                                <em>на столику.</em>
+                            </h2>
+
+                            <p>
+                                Можна поговорити з майстром, відкрити книжку
+                                або провести весь візит у тиші.
+                            </p>
+                        </div>
+
+                        <div class="story-text" aria-hidden="true">
+                            <h2>
+                                Ваш час<br>
+                                <em>для себе.</em>
+                            </h2>
+
+                            <p>
+                                Залиште за дверима поспіх.
+                                Про решту ми подбаємо разом.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="story-bottom">
+                        <div class="story-progress" aria-hidden="true">
+                            <span class="story-step is-active"></span>
+                            <span class="story-step"></span>
+                            <span class="story-step"></span>
+                        </div>
+
+                        <a class="story-skip" href="#booking">
+                            До запису
+                            <svg aria-hidden="true">
+                                <use href="#icon-down"></use>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================
+             BOOKING FORM
+        ====================================== -->
+
+        <section
+            class="booking section-pad"
+            id="booking"
+            aria-labelledby="bookingTitle"
+        >
+            <div class="container booking-layout">
+
+                <div class="booking-heading" data-reveal>
+                    <p class="eyebrow">06 / Онлайн-запис</p>
+
+                    <h2 id="bookingTitle">
+                        Коли вам<br>
+                        <em>зручно?</em>
+                    </h2>
+
+                    <p class="section-copy">
+                        Оберіть послугу й бажаний час.
+                        Адміністратор уточнить деталі та підтвердить запис.
+                    </p>
+
+                    <a href="tel:+380000000000" class="booking-contact">
+                        +38 (000) 000 00 00
+                    </a>
+                </div>
+
+                <div class="booking-panel" data-reveal style="--delay:100ms">
+
+                    <form class="booking-form" id="bookingForm">
+
+                        <div class="booking-fields">
+
+                            <div class="field field-wide">
+                                <label for="serviceSelect">
+                                    <span>01</span> Послуга
+                                </label>
+
+                                <div class="select-wrap">
+                                    <select
+                                        name="service"
+                                        id="serviceSelect"
+                                        required
+                                    ></select>
+
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-chevron"></use>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="field field-wide">
+                                <label for="masterSelect">
+                                    <span>02</span> Майстер
+                                </label>
+
+                                <div class="select-wrap">
+                                    <select
+                                        name="master"
+                                        id="masterSelect"
+                                        required
+                                    ></select>
+
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-chevron"></use>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="bookingDate">
+                                    <span>03</span> Дата
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="bookingDate"
+                                    name="date"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="bookingTime">
+                                    Бажаний час
+                                </label>
+
+                                <div class="select-wrap">
+                                    <select
+                                        name="time"
+                                        id="bookingTime"
+                                        required
+                                    ></select>
+
+                                    <svg aria-hidden="true">
+                                        <use href="#icon-chevron"></use>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="clientName">
+                                    <span>04</span> Ваше ім'я
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="clientName"
+                                    name="name"
+                                    autocomplete="given-name"
+                                    placeholder="Як до вас звертатися?"
+                                    minlength="2"
+                                    maxlength="60"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="clientPhone">
+                                    Телефон
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="clientPhone"
+                                    name="phone"
+                                    autocomplete="tel"
+                                    inputmode="tel"
+                                    placeholder="+38 (0__) ___ __ __"
+                                    maxlength="24"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="booking-summary"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
+                            <span id="summaryDuration">Тривалість: 1 год 30 хв</span>
+                            <strong id="summaryPrice">від 850 ₴</strong>
+                        </div>
+
+                        <p class="form-consent">
+                            <span>
+                                Натискаючи кнопку, ви погоджуєтеся з
+                                <button
+                                    type="button"
+                                    class="inline-link"
+                                    data-dialog="privacyDialog"
+                                >політикою конфіденційності</button>.
+                            </span>
+                        </p>
+
+                        <p
+                            class="form-error"
+                            id="formError"
+                            role="alert"
+                            hidden
+                        ></p>
+
+                        <button type="submit" class="button submit-button">
+                            Підтвердити запис
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-arrow"></use>
+                            </svg>
+                        </button>
+
+                        <p class="form-note">
+                            Демо-режим. Час наведено для прикладу.
+                            Дані не надсилаються й не зберігаються.
+                        </p>
+
+                    </form>
+
+                    <div
+                        class="booking-success"
+                        id="bookingSuccess"
+                        hidden
+                    >
+                        <div class="success-icon" aria-hidden="true">
+                            <svg>
+                                <use href="#icon-check"></use>
+                            </svg>
+                        </div>
+
+                        <h3 id="successTitle" tabindex="-1">
+                            Заявку прийнято
+                        </h3>
+
+                        <p id="successMessage"></p>
+
+                        <dl class="success-details">
+                            <div>
+                                <dt>Послуга</dt>
+                                <dd id="successService"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Майстер</dt>
+                                <dd id="successMaster"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Дата</dt>
+                                <dd id="successDate"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Час</dt>
+                                <dd id="successTime"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Вартість</dt>
+                                <dd id="successPrice"></dd>
+                            </div>
+                        </dl>
+
+                        <button
+                            type="button"
+                            id="newBooking"
+                            class="button button-outline"
+                        >
+                            Новий запис
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-arrow"></use>
+                            </svg>
+                        </button>
+
+                        <p class="form-note">
+                            Це демонстрація підтвердження.
+                            Реальне бронювання не створено.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             CONTACTS
+        ====================================== -->
+
+        <section
+            class="contacts section-pad"
+            id="contacts"
+            aria-labelledby="contactsTitle"
+        >
+            <div class="container contacts-layout">
+
+                <div class="contacts-info" data-reveal>
+                    <p class="eyebrow">07 / Контакти</p>
+
+                    <h2 id="contactsTitle">
+                        Зустрінемося<br>
+                        <em>на Оболоні</em>
+                    </h2>
+
+                    <address class="contacts-list">
+
+                        <div class="contact-item">
+                            <span class="contact-label">Адреса</span>
+
+                            <p>
+                                Київ, Оболонська набережна, 15
+                            </p>
+
+                            <small>Вхід із боку набережної</small>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-label">Години роботи</span>
+
+                            <p>Щодня з 09:00 до 20:00</p>
+
+                            <small>Працюємо за попереднім записом</small>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-label">Телефон</span>
+
+                            <a href="tel:+380000000000">
+                                +38 (000) 000 00 00
+                            </a>
+                        </div>
+
+                    </address>
+
+                    <div class="socials">
+                        <a
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-link"
+                            aria-label="Instagram, демонстраційне посилання"
+                        >
+                            Instagram
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-up-right"></use>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="https://t.me/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-link"
+                            aria-label="Telegram, демонстраційне посилання"
+                        >
+                            Telegram
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-up-right"></use>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <p class="demo-caption">
+                        Номер телефону та соціальні мережі демонстраційні.
+                    </p>
+                </div>
+
+                <div class="map-frame" data-reveal style="--delay:100ms">
+                    <iframe
+                        title="Карта: Оболонська набережна, 15, Київ"
+                        src="https://www.google.com/maps?q=Оболонська+набережна+15+Київ+Україна&amp;z=16&amp;hl=uk&amp;output=embed"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                    ></iframe>
+
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Оболонська+набережна+15+Київ"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Відкрити маршрут
+
+                        <svg aria-hidden="true">
+                            <use href="#icon-up-right"></use>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer dark-section">
+
+        <div class="container">
+
+            <div class="footer-top">
+                <a href="#home" class="footer-brand" aria-label="Lumière, нагору">
+                    Lumière
+                </a>
+
+                <p>
+                    Beauty Space · Київ<br>
+                    До зустрічі на набережній.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © <span id="currentYear">2026</span>
+                    Lumière Beauty Space
+                </span>
+
+                <div class="footer-legal">
+                    <button type="button" data-dialog="termsDialog">
+                        Умови запису
+                    </button>
+
+                    <button type="button" data-dialog="privacyDialog">
+                        Політика конфіденційності
+                    </button>
+                </div>
+
+                <a class="back-top" href="#home">
+                    Нагору
+
+                    <svg aria-hidden="true">
+                        <use href="#icon-down"></use>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- MOBILE BOOKING BUTTON -->
+
+    <div class="mobile-booking" id="mobileBooking">
+        <a href="#booking" class="button">
+            Записатися
+
+            <svg aria-hidden="true">
+                <use href="#icon-arrow"></use>
+            </svg>
+        </a>
+    </div>
+
+    <!-- =========================================
+         LEGAL DIALOGS
+    ========================================== -->
+
+    <dialog
+        class="legal-dialog"
+        id="privacyDialog"
+        aria-labelledby="privacyTitle"
+    >
+        <div class="dialog-top">
+            <h2 id="privacyTitle">Політика конфіденційності</h2>
+
+            <button
+                type="button"
+                class="dialog-close"
+                aria-label="Закрити"
+                data-close-dialog
+            >
+                <svg aria-hidden="true">
+                    <use href="#icon-close"></use>
+                </svg>
+            </button>
+        </div>
+
+        <p>
+            Lumière Beauty Space є вигаданим салоном.
+            Цей сайт створено для демонстрації дизайну й роботи
+            інтерфейсу онлайн-запису.
+        </p>
+
+        <p>
+            Ім'я та телефон, введені у форму, обробляються лише
+            в межах відкритої сторінки. Сайт не передає їх
+            на сервер і не записує до локального сховища.
+        </p>
+
+        <p>
+            Для відображення фотографій, шрифтів і карти
+            використовуються зовнішні сервіси Unsplash,
+            Google Fonts та Google Maps. Вони можуть отримувати
+            технічні дані відповідно до власних політик.
+        </p>
+
+        <p>
+            Для перевірки форми рекомендуємо використовувати
+            тестові контактні дані.
+        </p>
+    </dialog>
+
+    <dialog
+        class="legal-dialog"
+        id="termsDialog"
+        aria-labelledby="termsTitle"
+    >
+        <div class="dialog-top">
+            <h2 id="termsTitle">Умови запису</h2>
+
+            <button
+                type="button"
+                class="dialog-close"
+                aria-label="Закрити"
+                data-close-dialog
+            >
+                <svg aria-hidden="true">
+                    <use href="#icon-close"></use>
+                </svg>
+            </button>
+        </div>
+
+        <p>
+            Заявка через форму показує приклад того, як може
+            працювати онлайн-запис до салону краси.
+        </p>
+
+        <p>
+            Послуги, ціни, майстри, графік і відгуки
+            наведені для демонстрації. Фотографії є ілюстративними.
+        </p>
+
+        <p>
+            Вартість послуг у реальному салоні може залежати
+            від складності процедури та використаних матеріалів.
+        </p>
+
+        <p>
+            Відправлення цієї форми не створює бронювання,
+            фінансового зобов'язання або замовлення.
+        </p>
+    </dialog>
+
+    <noscript>
+        <div style="padding:24px;background:#f7f5f0;color:#302923">
+            Для перегляду цін і роботи демо-форми запису
+            увімкніть JavaScript у браузері.
+        </div>
+    </noscript>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /* =====================================
+               HELPERS
+            ====================================== */
+
+            const $ = (selector, root = document) =>
+                root.querySelector(selector);
+
+            const $$ = (selector, root = document) =>
+                Array.from(root.querySelectorAll(selector));
+
+            const motionQuery = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            const desktopQuery = window.matchMedia(
+                "(min-width: 960px)"
+            );
+
+            const reducedMotion = () => motionQuery.matches;
+
+            const scrollBehavior = () =>
+                reducedMotion() ? "auto" : "smooth";
+
+            const pad = number =>
+                String(number).padStart(2, "0");
+
+            const clamp = (number, min, max) =>
+                Math.max(min, Math.min(max, number));
+
+            const money = price =>
+                `від ${new Intl.NumberFormat("uk-UA").format(price)} ₴`;
+
+            const durationText = minutes => {
+                const hours = Math.floor(minutes / 60);
+                const rest = minutes % 60;
+
+                return [
+                    hours ? `${hours} год` : "",
+                    rest ? `${rest} хв` : ""
+                ].filter(Boolean).join(" ");
+            };
+
+            const animateElement = (
+                element,
+                keyframes,
+                options
+            ) => {
+                if (
+                    reducedMotion() ||
+                    typeof element.animate !== "function"
+                ) {
+                    return null;
+                }
+
+                return element.animate(keyframes, options);
+            };
+
+            $("#currentYear").textContent =
+                new Date().getFullYear();
+
+            /* =====================================
+               SERVICES DATA
+            ====================================== */
+
+            const masters = [
+                {
+                    id: "olena",
+                    name: "Олена",
+                    specialty: "Манікюр і педикюр",
+                    category: "nails"
+                },
+                {
+                    id: "sofia",
+                    name: "Софія",
+                    specialty: "Брови й вії",
+                    category: "brows"
+                },
+                {
+                    id: "maria",
+                    name: "Марія",
+                    specialty: "Стрижки й фарбування",
+                    category: "hair"
+                },
+                {
+                    id: "anna",
+                    name: "Анна",
+                    specialty: "Косметологія",
+                    category: "skin"
+                }
+            ];
+
+            const categories = [
+                {
+                    id: "nails",
+                    title: "Манікюр і педикюр",
+                    services: [
+                        {
+                            id: "manicure",
+                            name: "Манікюр із покриттям",
+                            price: 850,
+                            duration: 90
+                        },
+                        {
+                            id: "clean-manicure",
+                            name: "Манікюр без покриття",
+                            price: 550,
+                            duration: 60
+                        },
+                        {
+                            id: "strengthening",
+                            name: "Зміцнення нігтів",
+                            price: 1000,
+                            duration: 105
+                        },
+                        {
+                            id: "pedicure",
+                            name: "Педикюр із покриттям",
+                            price: 1100,
+                            duration: 105
+                        },
+                        {
+                            id: "clean-pedicure",
+                            name: "Гігієнічний педикюр",
+                            price: 850,
+                            duration: 75
+                        }
+                    ]
+                },
+                {
+                    id: "brows",
+                    title: "Брови й вії",
+                    services: [
+                        {
+                            id: "brow-color",
+                            name: "Корекція та фарбування брів",
+                            price: 650,
+                            duration: 45
+                        },
+                        {
+                            id: "brow-shape",
+                            name: "Корекція брів",
+                            price: 350,
+                            duration: 30
+                        },
+                        {
+                            id: "brow-lamination",
+                            name: "Ламінування брів",
+                            price: 850,
+                            duration: 60
+                        },
+                        {
+                            id: "lash-lamination",
+                            name: "Ламінування вій",
+                            price: 950,
+                            duration: 75
+                        }
+                    ]
+                },
+                {
+                    id: "hair",
+                    title: "Стрижки й фарбування",
+                    services: [
+                        {
+                            id: "haircut",
+                            name: "Жіноча стрижка",
+                            price: 950,
+                            duration: 75
+                        },
+                        {
+                            id: "styling",
+                            name: "Миття та укладка",
+                            price: 700,
+                            duration: 60
+                        },
+                        {
+                            id: "color",
+                            name: "Фарбування в один тон",
+                            price: 2200,
+                            duration: 150
+                        },
+                        {
+                            id: "highlight",
+                            name: "Складне фарбування",
+                            price: 4200,
+                            duration: 240
+                        },
+                        {
+                            id: "hair-care",
+                            name: "Відновлювальний догляд",
+                            price: 1400,
+                            duration: 90
+                        }
+                    ]
+                },
+                {
+                    id: "skin",
+                    title: "Косметологія",
+                    services: [
+                        {
+                            id: "facial-care",
+                            name: "Зволожувальний догляд",
+                            price: 1400,
+                            duration: 75
+                        },
+                        {
+                            id: "facial-cleaning",
+                            name: "Комбінована чистка",
+                            price: 1600,
+                            duration: 90
+                        },
+                        {
+                            id: "facial-massage",
+                            name: "Масаж обличчя",
+                            price: 950,
+                            duration: 45
+                        },
+                        {
+                            id: "peeling",
+                            name: "Поверхневий пілінг",
+                            price: 1200,
+                            duration: 45
+                        }
+                    ]
+                }
+            ];
+
+            const allServices = categories.flatMap(category =>
+                category.services.map(service => ({
+                    ...service,
+                    category: category.id
+                }))
+            );
+
+            const getService = id =>
+                allServices.find(service => service.id === id);
+
+            /* =====================================
+               HEADER AND MOBILE NAVIGATION
+            ====================================== */
+
+            const header = $("#siteHeader");
+            const menu = $("#mobileMenu");
+            const menuToggle = $("#menuToggle");
+            const menuLabel = $("#menuLabel");
+
+            let menuOpen = false;
+
+            function setMenu(open, restoreFocus = false) {
+                menuOpen = open;
+
+                header.classList.toggle("is-open", open);
+                menu.classList.toggle("is-open", open);
+                document.body.classList.toggle("menu-open", open);
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+                menu.setAttribute("aria-hidden", String(!open));
+                menu.inert = !open;
+
+                menuLabel.textContent = open ? "Закрити" : "Меню";
+
+                if (open) {
+                    $("#main").inert = true;
+                    $(".footer").inert = true;
+                    $("#mobileBooking").inert = true;
+
+                    requestAnimationFrame(() => {
+                        $("a", menu)?.focus({
+                            preventScroll: true
+                        });
+                    });
+                } else {
+                    $("#main").inert = false;
+                    $(".footer").inert = false;
+                    $("#mobileBooking").inert = false;
+
+                    if (restoreFocus) {
+                        menuToggle.focus({
+                            preventScroll: true
+                        });
+                    }
+                }
+            }
+
+            menuToggle.addEventListener("click", () => {
+                setMenu(!menuOpen, menuOpen);
+            });
+
+            $$("a", menu).forEach(link => {
+                link.addEventListener("click", () => {
+                    setMenu(false);
+                });
+            });
+
+            $(".brand").addEventListener("click", () => {
+                if (menuOpen) setMenu(false);
+            });
+
+            document.addEventListener("keydown", event => {
+                if (!menuOpen) return;
+
+                if (event.key === "Escape") {
+                    setMenu(false, true);
+                    return;
+                }
+
+                if (event.key !== "Tab") return;
+
+                const focusable = [
+                    menuToggle,
+                    ...$$("a[href], button:not([disabled])", menu)
+                ];
+
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (
+                    event.shiftKey &&
+                    document.activeElement === first
+                ) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === last
+                ) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
+
+            desktopQuery.addEventListener("change", event => {
+                if (event.matches && menuOpen) {
+                    setMenu(false);
+                }
+            });
+
+            /* =====================================
+               RENDER SERVICES
+            ====================================== */
+
+            const servicesList = $("#servicesList");
+
+            serviceMarkup();
+
+            function serviceMarkup() {
+                servicesList.innerHTML = categories.map(
+                    (category, categoryIndex) => {
+                        const expanded = categoryIndex === 0;
+
+                        const rows = category.services.map(service => `
+                            <button
+                                type="button"
+                                class="service-row"
+                                data-service="${service.id}"
+                                aria-label="Записатися: ${service.name},
+                                    ${money(service.price)},
+                                    ${durationText(service.duration)}"
+                            >
+                                <span>
+                                    <span class="service-name">
+                                        ${service.name}
+                                    </span>
+
+                                    <span class="service-duration">
+                                        ${durationText(service.duration)}
+                                    </span>
+                                </span>
+
+                                <span class="service-price">
+                                    ${money(service.price)}
+                                </span>
+
+                                <svg aria-hidden="true">
+                                    <use href="#icon-up-right"></use>
+                                </svg>
+                            </button>
+                        `).join("");
+
+                        return `
+                            <div class="service-group">
+                                <h3>
+                                    <button
+                                        type="button"
+                                        id="trigger-${category.id}"
+                                        class="accordion-trigger"
+                                        aria-expanded="${expanded}"
+                                        aria-controls="panel-${category.id}"
+                                    >
+                                        <span class="accordion-index">
+                                            ${pad(categoryIndex + 1)}
+                                        </span>
+
+                                        <span class="accordion-title">
+                                            ${category.title}
+                                        </span>
+
+                                        <span
+                                            class="accordion-icon"
+                                            aria-hidden="true"
+                                        ></span>
+                                    </button>
+                                </h3>
+
+                                <div
+                                    class="accordion-content"
+                                    id="panel-${category.id}"
+                                    role="region"
+                                    aria-labelledby="trigger-${category.id}"
+                                    ${expanded ? "" : "hidden"}
+                                >
+                                    ${rows}
+                                </div>
+                            </div>
+                        `;
+                    }
+                ).join("");
+            }
+
+            /* =====================================
+               ACCORDION
+               FLIP animation: layout is calculated
+               once, motion uses transform/opacity.
+            ====================================== */
+
+            const accordionTriggers = $$(
+                ".accordion-trigger",
+                servicesList
+            );
+
+            const serviceGroups = $$(
+                ".service-group",
+                servicesList
+            );
+
+            const accordionAnimations = new Set();
+
+            function finishAccordionAnimations() {
+                accordionAnimations.forEach(animation => {
+                    animation.cancel();
+                });
+
+                accordionAnimations.clear();
+            }
+
+            function playAccordionAnimation(
+                element,
+                keyframes,
+                options
+            ) {
+                const animation = animateElement(
+                    element,
+                    keyframes,
+                    options
+                );
+
+                if (!animation) return;
+
+                accordionAnimations.add(animation);
+
+                const clean = () =>
+                    accordionAnimations.delete(animation);
+
+                animation.onfinish = clean;
+                animation.oncancel = clean;
+            }
+
+            function toggleAccordion(clicked) {
+                finishAccordionAnimations();
+
+                const wasOpen =
+                    clicked.getAttribute("aria-expanded") === "true";
+
+                const firstPositions = serviceGroups.map(group =>
+                    group.getBoundingClientRect().top
+                );
+
+                const previousPanel = $(
+                    ".accordion-content:not([hidden])",
+                    servicesList
+                );
+
+                let closingClone = null;
+                let previousRect = null;
+
+                if (
+                    previousPanel &&
+                    !reducedMotion() &&
+                    typeof previousPanel.animate === "function"
+                ) {
+                    previousRect =
+                        previousPanel.getBoundingClientRect();
+
+                    closingClone = previousPanel.cloneNode(true);
+                    closingClone.removeAttribute("id");
+                    closingClone.removeAttribute("aria-labelledby");
+
+                    closingClone.querySelectorAll("button")
+                        .forEach(button => {
+                            button.tabIndex = -1;
+                        });
+
+                    closingClone.inert = true;
+                    closingClone.setAttribute("aria-hidden", "true");
+
+                    Object.assign(closingClone.style, {
+                        position: "absolute",
+                        left: `${previousRect.left + window.scrollX}px`,
+                        top: `${previousRect.top + window.scrollY}px`,
+                        width: `${previousRect.width}px`,
+                        zIndex: "2",
+                        background: "var(--paper)",
+                        pointerEvents: "none",
+                        transformOrigin: "top"
+                    });
+                }
+
+                accordionTriggers.forEach(trigger => {
+                    const open = trigger === clicked && !wasOpen;
+
+                    trigger.setAttribute(
+                        "aria-expanded",
+                        String(open)
+                    );
+
+                    const panel = document.getElementById(
+                        trigger.getAttribute("aria-controls")
+                    );
+
+                    panel.hidden = !open;
+                });
+
+                const lastPositions = serviceGroups.map(group =>
+                    group.getBoundingClientRect().top
+                );
+
+                serviceGroups.forEach((group, index) => {
+                    const delta =
+                        firstPositions[index] - lastPositions[index];
+
+                    if (Math.abs(delta) < 1) return;
+
+                    playAccordionAnimation(
+                        group,
+                        [
+                            {
+                                transform: `translateY(${delta}px)`
+                            },
+                            {
+                                transform: "translateY(0)"
+                            }
+                        ],
+                        {
+                            duration: 520,
+                            easing: "cubic-bezier(.22,1,.36,1)"
+                        }
+                    );
+                });
+
+                if (closingClone) {
+                    document.body.appendChild(closingClone);
+
+                    const animation = closingClone.animate(
+                        [
+                            {
+                                opacity: 1,
+                                transform: "scaleY(1)"
+                            },
+                            {
+                                opacity: 0,
+                                transform: "scaleY(.82)"
+                            }
+                        ],
+                        {
+                            duration: 190,
+                            easing: "ease-out"
+                        }
+                    );
+
+                    accordionAnimations.add(animation);
+
+                    const removeClone = () => {
+                        closingClone.remove();
+                        accordionAnimations.delete(animation);
+                    };
+
+                    animation.onfinish = removeClone;
+                    animation.oncancel = removeClone;
+                }
+
+                if (!wasOpen) {
+                    const panel = document.getElementById(
+                        clicked.getAttribute("aria-controls")
+                    );
+
+                    playAccordionAnimation(
+                        panel,
+                        [
+                            {
+                                opacity: 0,
+                                transform: "translateY(-12px)"
+                            },
+                            {
+                                opacity: 1,
+                                transform: "translateY(0)"
+                            }
+                        ],
+                        {
+                            duration: 420,
+                            delay: 100,
+                            fill: "backwards",
+                            easing: "cubic-bezier(.22,1,.36,1)"
+                        }
+                    );
+                }
+            }
+
+            accordionTriggers.forEach((trigger, index) => {
+                trigger.addEventListener("click", () => {
+                    toggleAccordion(trigger);
+                });
+
+                trigger.addEventListener("keydown", event => {
+                    let nextIndex = null;
+
+                    if (event.key === "ArrowDown") {
+                        nextIndex =
+                            (index + 1) % accordionTriggers.length;
+                    }
+
+                    if (event.key === "ArrowUp") {
+                        nextIndex =
+                            (index - 1 + accordionTriggers.length) %
+                            accordionTriggers.length;
+                    }
+
+                    if (event.key === "Home") nextIndex = 0;
+
+                    if (event.key === "End") {
+                        nextIndex = accordionTriggers.length - 1;
+                    }
+
+                    if (nextIndex !== null) {
+                        event.preventDefault();
+                        accordionTriggers[nextIndex].focus();
+                    }
+                });
+            });
+
+            /* =====================================
+               BOOKING
+            ====================================== */
+
+            const bookingSection = $("#booking");
+            const bookingForm = $("#bookingForm");
+            const bookingSuccess = $("#bookingSuccess");
+
+            const serviceSelect = $("#serviceSelect");
+            const masterSelect = $("#masterSelect");
+            const dateInput = $("#bookingDate");
+            const timeSelect = $("#bookingTime");
+            const nameInput = $("#clientName");
+            const phoneInput = $("#clientPhone");
+
+            const summaryPrice = $("#summaryPrice");
+            const summaryDuration = $("#summaryDuration");
+            const formError = $("#formError");
+
+            const timeFormatter = new Intl.DateTimeFormat(
+                "en-GB",
+                {
+                    timeZone: "Europe/Kyiv",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hourCycle: "h23"
+                }
+            );
+
+            const dateFormatter = new Intl.DateTimeFormat(
+                "en-CA",
+                {
+                    timeZone: "Europe/Kyiv",
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit"
+                }
+            );
+
+            function kyivDate(now = new Date()) {
+                const parts = Object.fromEntries(
+                    dateFormatter.formatToParts(now)
+                        .filter(part => part.type !== "literal")
+                        .map(part => [part.type, part.value])
+                );
+
+                return `${parts.year}-${parts.month}-${parts.day}`;
+            }
+
+            function kyivMinutes() {
+                const parts = Object.fromEntries(
+                    timeFormatter.formatToParts(new Date())
+                        .filter(part => part.type !== "literal")
+                        .map(part => [part.type, part.value])
+                );
+
+                return Number(parts.hour) * 60 + Number(parts.minute);
+            }
+
+            function addDays(date, days) {
+                const [year, month, day] =
+                    date.split("-").map(Number);
+
+                const result = new Date(
+                    Date.UTC(year, month - 1, day + days)
+                );
+
+                return result.toISOString().slice(0, 10);
+            }
+
+            function displayDate(date) {
+                const [year, month, day] =
+                    date.split("-").map(Number);
+
+                return new Intl.DateTimeFormat("uk-UA", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC"
+                }).format(
+                    new Date(Date.UTC(year, month - 1, day))
+                );
+            }
+
+            function populateServices() {
+                serviceSelect.replaceChildren();
+
+                categories.forEach(category => {
+                    const group = document.createElement("optgroup");
+                    group.label = category.title;
+
+                    category.services.forEach(service => {
+                        const option = new Option(
+                            service.name,
+                            service.id
+                        );
+
+                        group.appendChild(option);
+                    });
+
+                    serviceSelect.appendChild(group);
+                });
+            }
+
+            function updateMasters(preferredId = "") {
+                const service = getService(serviceSelect.value);
+
+                if (!service) return;
+
+                const availableMasters = masters.filter(
+                    master => master.category === service.category
+                );
+
+                masterSelect.replaceChildren();
+
+                availableMasters.forEach(master => {
+                    const option = new Option(
+                        `${master.name} · ${master.specialty}`,
+                        master.id
+                    );
+
+                    masterSelect.add(option);
+                });
+
+                masterSelect.add(
+                    new Option(
+                        "Без побажань щодо майстра",
+                        "any"
+                    )
+                );
+
+                if (
+                    availableMasters.some(
+                        master => master.id === preferredId
+                    ) ||
+                    preferredId === "any"
+                ) {
+                    masterSelect.value = preferredId;
+                }
+            }
+
+            function updateSummary() {
+                const service = getService(serviceSelect.value);
+
+                if (!service) return;
+
+                summaryPrice.textContent = money(service.price);
+
+                summaryDuration.textContent =
+                    `Тривалість: ${durationText(service.duration)}`;
+            }
+
+            function availableTimes(date, duration) {
+                const today = kyivDate();
+
+                if (!date || date < today) return [];
+
+                const opening = 9 * 60;
+                const closing = 20 * 60;
+
+                const earliest = date === today
+                    ? kyivMinutes() + 45
+                    : opening;
+
+                const times = [];
+
+                for (
+                    let minutes = opening;
+                    minutes + duration <= closing;
+                    minutes += 30
+                ) {
+                    if (minutes < earliest) continue;
+
+                    const hour = Math.floor(minutes / 60);
+                    const minute = minutes % 60;
+
+                    times.push(`${pad(hour)}:${pad(minute)}`);
+                }
+
+                return times;
+            }
+
+            function updateTimes({
+                autoAdvance = false,
+                preserveTime = true
+            } = {}) {
+                const service = getService(serviceSelect.value);
+
+                if (!service) return;
+
+                const previousTime = timeSelect.value;
+                const today = kyivDate();
+
+                dateInput.min = today;
+                dateInput.max = addDays(today, 90);
+
+                if (!dateInput.value && autoAdvance) {
+                    dateInput.value = today;
+                }
+
+                let times = availableTimes(
+                    dateInput.value,
+                    service.duration
+                );
+
+                if (
+                    !times.length &&
+                    autoAdvance &&
+                    dateInput.value <= today
+                ) {
+                    dateInput.value = addDays(today, 1);
+
+                    times = availableTimes(
+                        dateInput.value,
+                        service.duration
+                    );
+                }
+
+                timeSelect.replaceChildren();
+                timeSelect.setCustomValidity("");
+
+                if (!times.length) {
+                    timeSelect.add(
+                        new Option("Оберіть іншу дату", "")
+                    );
+
+                    timeSelect.setCustomValidity(
+                        "На цю дату немає доступного часу."
+                    );
+
+                    return;
+                }
+
+                times.forEach(time => {
+                    timeSelect.add(new Option(time, time));
+                });
+
+                if (
+                    preserveTime &&
+                    times.includes(previousTime)
+                ) {
+                    timeSelect.value = previousTime;
+                }
+            }
+
+            function refreshBooking(preferredMaster = "") {
+                updateMasters(preferredMaster);
+                updateSummary();
+
+                updateTimes({
+                    autoAdvance: true
+                });
+
+                formError.hidden = true;
+            }
+
+            populateServices();
+
+            dateInput.value = kyivDate();
+            refreshBooking();
+
+            serviceSelect.addEventListener("change", () => {
+                refreshBooking();
+            });
+
+            dateInput.addEventListener("change", () => {
+                updateTimes();
+            });
+
+            function showBookingForm() {
+                bookingSuccess.hidden = true;
+                bookingForm.hidden = false;
+                formError.hidden = true;
+            }
+
+            function goToBooking(
+                serviceId = "",
+                masterId = ""
+            ) {
+                showBookingForm();
+
+                if (serviceId && getService(serviceId)) {
+                    serviceSelect.value = serviceId;
+                }
+
+                refreshBooking(masterId);
+
+                bookingSection.scrollIntoView({
+                    behavior: scrollBehavior(),
+                    block: "start"
+                });
+            }
+
+            $$("[data-service]").forEach(button => {
+                button.addEventListener("click", () => {
+                    goToBooking(button.dataset.service);
+                });
+            });
+
+            $$("[data-master]").forEach(button => {
+                button.addEventListener("click", () => {
+                    const master = masters.find(
+                        item => item.id === button.dataset.master
+                    );
+
+                    if (!master) return;
+
+                    const service = allServices.find(
+                        item => item.category === master.category
+                    );
+
+                    if (service) {
+                        goToBooking(service.id, master.id);
+                    }
+                });
+            });
+
+            $$('a[href="#booking"]').forEach(link => {
+                link.addEventListener("click", () => {
+                    if (!bookingSuccess.hidden) {
+                        showBookingForm();
+                        refreshBooking();
+                    }
+                });
+            });
+
+            /* Ukrainian phone formatting */
+
+            function normalisePhone(value) {
+                let digits = value.replace(/\D/g, "");
+
+                if (digits.startsWith("380")) {
+                    digits = digits.slice(2);
+                } else if (
+                    digits.startsWith("38") &&
+                    digits.length > 10
+                ) {
+                    digits = digits.slice(2);
+                }
+
+                if (digits.length === 9 && !digits.startsWith("0")) {
+                    digits = "0" + digits;
+                }
+
+                return digits;
+            }
+
+            function formatPhone(value) {
+                const digits = normalisePhone(value);
+
+                if (!/^0\d{9}$/.test(digits)) {
+                    return value;
+                }
+
+                return (
+                    `+38 (${digits.slice(0, 3)}) ` +
+                    `${digits.slice(3, 6)} ` +
+                    `${digits.slice(6, 8)} ` +
+                    `${digits.slice(8, 10)}`
+                );
+            }
+
+            phoneInput.addEventListener("blur", () => {
+                phoneInput.value = formatPhone(phoneInput.value);
+            });
+
+            phoneInput.addEventListener("input", () => {
+                phoneInput.setCustomValidity("");
+                formError.hidden = true;
+            });
+
+            nameInput.addEventListener("input", () => {
+                nameInput.setCustomValidity("");
+                formError.hidden = true;
+            });
+
+            bookingForm.addEventListener("submit", event => {
+                event.preventDefault();
+
+                formError.hidden = true;
+
+                const clientName = nameInput.value.trim();
+                const phone = normalisePhone(phoneInput.value);
+                const service = getService(serviceSelect.value);
+
+                if (
+                    clientName.length < 2 ||
+                    !/\p{L}/u.test(clientName)
+                ) {
+                    nameInput.setCustomValidity(
+                        "Вкажіть, будь ласка, ваше ім'я."
+                    );
+
+                    nameInput.reportValidity();
+                    return;
+                }
+
+                if (!/^0\d{9}$/.test(phone)) {
+                    phoneInput.setCustomValidity(
+                        "Введіть український номер телефону, наприклад +38 (067) 123 45 67."
+                    );
+
+                    phoneInput.reportValidity();
+                    return;
+                }
+
+                if (!service || !bookingForm.checkValidity()) {
+                    bookingForm.reportValidity();
+                    return;
+                }
+
+                const validTimes = availableTimes(
+                    dateInput.value,
+                    service.duration
+                );
+
+                if (
+                    dateInput.value < kyivDate() ||
+                    !validTimes.includes(timeSelect.value)
+                ) {
+                    updateTimes({
+                        autoAdvance: true
+                    });
+
+                    formError.textContent =
+                        "Оберіть, будь ласка, інший час для візиту.";
+
+                    formError.hidden = false;
+                    timeSelect.focus();
+
+                    return;
+                }
+
+                const master = masters.find(
+                    item => item.id === masterSelect.value
+                );
+
+                $("#successMessage").textContent =
+                    `${clientName}, дякуємо! ` +
+                    "Ось деталі обраного вами візиту.";
+
+                $("#successService").textContent = service.name;
+
+                $("#successMaster").textContent =
+                    master ? master.name : "Без побажань";
+
+                $("#successDate").textContent =
+                    displayDate(dateInput.value);
+
+                $("#successTime").textContent = timeSelect.value;
+
+                $("#successPrice").textContent =
+                    money(service.price);
+
+                bookingForm.hidden = true;
+                bookingSuccess.hidden = false;
+
+                animateElement(
+                    bookingSuccess,
+                    [
+                        {
+                            opacity: 0,
+                            transform: "translateY(18px)"
+                        },
+                        {
+                            opacity: 1,
+                            transform: "translateY(0)"
+                        }
+                    ],
+                    {
+                        duration: 650,
+                        easing: "cubic-bezier(.22,1,.36,1)"
+                    }
+                );
+
+                $("#successTitle").focus({
+                    preventScroll: true
+                });
+
+                bookingSuccess.scrollIntoView({
+                    behavior: scrollBehavior(),
+                    block: "center"
+                });
+
+                nameInput.value = "";
+                phoneInput.value = "";
+            });
+
+            $("#newBooking").addEventListener("click", () => {
+                showBookingForm();
+
+                bookingForm.reset();
+
+                nameInput.setCustomValidity("");
+                phoneInput.setCustomValidity("");
+
+                dateInput.value = kyivDate();
+
+                refreshBooking();
+
+                serviceSelect.focus({
+                    preventScroll: true
+                });
+
+                bookingSection.scrollIntoView({
+                    behavior: scrollBehavior(),
+                    block: "start"
+                });
+            });
+
+            /* =====================================
+               PORTFOLIO
+            ====================================== */
+
+            const track = $("#portfolioTrack");
+            const works = $$(".work", track);
+
+            const galleryProgress = $("#portfolioProgress");
+            const galleryCount = $("#portfolioCount");
+
+            const previousButtons = $$(".portfolio-prev");
+            const nextButtons = $$(".portfolio-next");
+
+            let galleryFrame = 0;
+
+            function galleryStep() {
+                if (works.length < 2) return track.clientWidth;
+
+                return Math.abs(
+                    works[1].offsetLeft - works[0].offsetLeft
+                );
+            }
+
+            function updatePortfolio() {
+                galleryFrame = 0;
+
+                const max = Math.max(
+                    0,
+                    track.scrollWidth - track.clientWidth
+                );
+
+                const position = clamp(
+                    track.scrollLeft,
+                    0,
+                    max
+                );
+
+                const progress = max > 0
+                    ? position / max
+                    : 1;
+
+                const index = clamp(
+                    Math.round(position / galleryStep()),
+                    0,
+                    works.length - 1
+                );
+
+                const isEnd = position >= max - 3;
+
+                const displayedIndex = isEnd
+                    ? works.length
+                    : index + 1;
+
+                const minimum = Math.min(
+                    1,
+                    track.clientWidth / track.scrollWidth
+                );
+
+                galleryProgress.style.transform =
+                    `scaleX(${minimum + progress * (1 - minimum)})`;
+
+                galleryCount.textContent =
+                    `${pad(displayedIndex)} / ${pad(works.length)}`;
+
+                previousButtons.forEach(button => {
+                    button.disabled = position <= 3;
+                });
+
+                nextButtons.forEach(button => {
+                    button.disabled = isEnd;
+                });
+            }
+
+            function requestGalleryUpdate() {
+                if (galleryFrame) return;
+
+                galleryFrame = requestAnimationFrame(
+                    updatePortfolio
+                );
+            }
+
+            function movePortfolio(direction) {
+                track.scrollBy({
+                    left: galleryStep() * direction,
+                    behavior: scrollBehavior()
+                });
+            }
+
+            previousButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    movePortfolio(-1);
+                });
+            });
+
+            nextButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    movePortfolio(1);
+                });
+            });
+
+            track.addEventListener(
+                "scroll",
+                requestGalleryUpdate,
+                { passive: true }
+            );
+
+            track.addEventListener("keydown", event => {
+                if (
+                    event.key !== "ArrowLeft" &&
+                    event.key !== "ArrowRight"
+                ) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                movePortfolio(
+                    event.key === "ArrowRight" ? 1 : -1
+                );
+            });
+
+            if ("ResizeObserver" in window) {
+                const galleryResizeObserver = new ResizeObserver(
+                    requestGalleryUpdate
+                );
+
+                galleryResizeObserver.observe(track);
+            }
+
+            updatePortfolio();
+
+            /* =====================================
+               REVIEWS
+            ====================================== */
+
+            const reviews = [
+                {
+                    name: "Катерина",
+                    service: "Стрижка · Марія",
+                    text:
+                        "Попросила залишити довжину й трохи " +
+                        "освіжити форму. Марія саме так і зробила. " +
+                        "Вдома волосся теж лягає гарно, " +
+                        "навіть без укладки."
+                },
+                {
+                    name: "Юлія",
+                    service: "Манікюр із покриттям · Олена",
+                    text:
+                        "Довго шукала майстриню, яка робить тонке " +
+                        "покриття. Олена ще й допомогла знайти " +
+                        "той самий молочний відтінок."
+                },
+                {
+                    name: "Дарина",
+                    service: "Корекція брів · Софія",
+                    text:
+                        "Мені було важливо зберегти природну форму. " +
+                        "Софія спочатку показала, що пропонує змінити. " +
+                        "Вийшло дуже делікатно."
+                },
+                {
+                    name: "Ірина",
+                    service: "Зволожувальний догляд · Анна",
+                    text:
+                        "Сподобалося, що Анна пояснювала кожен етап " +
+                        "і запитувала, чи мені комфортно. " +
+                        "А ще тут можна просто помовчати."
+                }
+            ];
+
+            const reviewSlide = $("#reviewSlide");
+
+            let reviewIndex = 0;
+            let reviewAnimation = null;
+
+            function changeReview(direction) {
+                reviewIndex =
+                    (reviewIndex + direction + reviews.length) %
+                    reviews.length;
+
+                const review = reviews[reviewIndex];
+
+                if (reviewAnimation) {
+                    reviewAnimation.cancel();
+                }
+
+                $("#reviewText").textContent = review.text;
+                $("#reviewAuthor").textContent = review.name;
+                $("#reviewService").textContent = review.service;
+
+                $("#reviewCounter").textContent =
+                    `${pad(reviewIndex + 1)} / ${pad(reviews.length)}`;
+
+                reviewAnimation = animateElement(
+                    reviewSlide,
+                    [
+                        {
+                            opacity: 0,
+                            transform:
+                                `translateX(${direction * 18}px)`
+                        },
+                        {
+                            opacity: 1,
+                            transform: "translateX(0)"
+                        }
+                    ],
+                    {
+                        duration: 600,
+                        easing: "cubic-bezier(.22,1,.36,1)"
+                    }
+                );
+            }
+
+            $("#reviewPrev").addEventListener("click", () => {
+                changeReview(-1);
+            });
+
+            $("#reviewNext").addEventListener("click", () => {
+                changeReview(1);
+            });
+
+            let reviewTouchX = 0;
+            let reviewTouchY = 0;
+
+            reviewSlide.addEventListener(
+                "touchstart",
+                event => {
+                    reviewTouchX = event.touches[0].clientX;
+                    reviewTouchY = event.touches[0].clientY;
+                },
+                { passive: true }
+            );
+
+            reviewSlide.addEventListener(
+                "touchend",
+                event => {
+                    const deltaX =
+                        event.changedTouches[0].clientX - reviewTouchX;
+
+                    const deltaY =
+                        event.changedTouches[0].clientY - reviewTouchY;
+
+                    if (
+                        Math.abs(deltaX) > 70 &&
+                        Math.abs(deltaX) > Math.abs(deltaY) * 1.5
+                    ) {
+                        changeReview(deltaX < 0 ? 1 : -1);
+                    }
+                },
+                { passive: true }
+            );
+
+            /* =====================================
+               SCROLL REVEAL
+            ====================================== */
+
+            const revealItems = $$("[data-reveal]");
+
+            let revealObserver = null;
+
+            function initReveals() {
+                if (revealObserver) {
+                    revealObserver.disconnect();
+                }
+
+                if (
+                    reducedMotion() ||
+                    !("IntersectionObserver" in window)
+                ) {
+                    revealItems.forEach(element => {
+                        element.classList.remove("reveal-ready");
+                        element.classList.add("is-visible");
+                    });
+
+                    return;
+                }
+
+                revealObserver = new IntersectionObserver(
+                    entries => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+
+                            entry.target.classList.add("is-visible");
+
+                            revealObserver.unobserve(entry.target);
+                        });
+                    },
+                    {
+                        threshold: .06,
+                        rootMargin: "0px 0px -45px 0px"
+                    }
+                );
+
+                revealItems.forEach(element => {
+                    if (element.classList.contains("is-visible")) {
+                        return;
+                    }
+
+                    const rect = element.getBoundingClientRect();
+
+                    if (rect.top < window.innerHeight * .9) {
+                        element.classList.add("is-visible");
+                        return;
+                    }
+
+                    element.classList.add("reveal-ready");
+                    revealObserver.observe(element);
+                });
+            }
+
+            initReveals();
+
+            /* =====================================
+               STICKY STORY AND PARALLAX
+            ====================================== */
+
+            const story = $("#space");
+            const storySticky = $("#storySticky");
+            const storyPhotos = $$(".story-photo", story);
+            const storyTexts = $$(".story-text", story);
+            const storySteps = $$(".story-step", story);
+
+            const storyCount = $("#storyCount");
+            const hero = $("#home");
+            const heroMedia = $("#heroMedia");
+            const mobileBooking = $("#mobileBooking");
+
+            let currentStory = 0;
+            let scrollingFrame = 0;
+
+            function showStory(index) {
+                if (index === currentStory) return;
+
+                currentStory = index;
+
+                storyPhotos.forEach((photo, photoIndex) => {
+                    const active = photoIndex === index;
+
+                    photo.classList.toggle("is-active", active);
+
+                    photo.setAttribute(
+                        "aria-hidden",
+                        String(!active)
+                    );
+                });
+
+                storyTexts.forEach((text, textIndex) => {
+                    const active = textIndex === index;
+
+                    text.classList.toggle("is-active", active);
+
+                    text.setAttribute(
+                        "aria-hidden",
+                        String(!active)
+                    );
+                });
+
+                storySteps.forEach((step, stepIndex) => {
+                    step.classList.toggle(
+                        "is-active",
+                        stepIndex <= index
+                    );
+                });
+
+                storyCount.textContent =
+                    `${pad(index + 1)} / ${pad(storyPhotos.length)}`;
+            }
+
+            function updateScroll() {
+                scrollingFrame = 0;
+
+                const scroll = window.scrollY;
+                const viewportHeight = window.innerHeight;
+
+                const heroRect = hero.getBoundingClientRect();
+                const bookingRect =
+                    bookingSection.getBoundingClientRect();
+
+                const storyRect = story.getBoundingClientRect();
+
+                const storyHeight = storySticky.offsetHeight;
+
+                const headerScrolled = scroll > 55;
+
+                header.classList.toggle(
+                    "is-scrolled",
+                    headerScrolled
+                );
+
+                if (!reducedMotion()) {
+                    if (
+                        heroRect.bottom > 0 &&
+                        heroRect.top < viewportHeight
+                    ) {
+                        const movement = Math.min(
+                            scroll * .065,
+                            heroRect.height * .045
+                        );
+
+                        heroMedia.style.transform =
+                            `translate3d(0,${movement}px,0)`;
+                    }
+
+                    if (
+                        storyRect.top < viewportHeight &&
+                        storyRect.bottom > 0
+                    ) {
+                        const distance = Math.max(
+                            1,
+                            storyRect.height - storyHeight
+                        );
+
+                        const progress = clamp(
+                            -storyRect.top / distance,
+                            0,
+                            1
+                        );
+
+                        const index = clamp(
+                            Math.floor(progress * storyPhotos.length),
+                            0,
+                            storyPhotos.length - 1
+                        );
+
+                        showStory(index);
+                    }
+                } else {
+                    heroMedia.style.transform = "none";
+                    showStory(0);
+                }
+
+                const showMobileCTA =
+                    !desktopQuery.matches &&
+                    !menuOpen &&
+                    heroRect.bottom < 100 &&
+                    (
+                        bookingRect.top > viewportHeight - 70 ||
+                        bookingRect.bottom < 70
+                    );
+
+                mobileBooking.classList.toggle(
+                    "is-visible",
+                    showMobileCTA
+                );
+            }
+
+            function requestScrollFrame() {
+                if (scrollingFrame) return;
+
+                scrollingFrame = requestAnimationFrame(
+                    updateScroll
+                );
+            }
+
+            window.addEventListener(
+                "scroll",
+                requestScrollFrame,
+                { passive: true }
+            );
+
+            window.addEventListener(
+                "resize",
+                () => {
+                    requestScrollFrame();
+                    requestGalleryUpdate();
+                },
+                { passive: true }
+            );
+
+            window.addEventListener("load", () => {
+                requestScrollFrame();
+                requestGalleryUpdate();
+            });
+
+            motionQuery.addEventListener("change", () => {
+                initReveals();
+                requestScrollFrame();
+            });
+
+            updateScroll();
+
+            /* =====================================
+               LEGAL DIALOGS
+            ====================================== */
+
+            const dialogs = $$(".legal-dialog");
+
+            let dialogOpener = null;
+
+            $$("[data-dialog]").forEach(button => {
+                button.addEventListener("click", () => {
+                    const dialog = document.getElementById(
+                        button.dataset.dialog
+                    );
+
+                    if (!dialog) return;
+
+                    dialogOpener = button;
+
+                    if (typeof dialog.showModal === "function") {
+                        dialog.showModal();
+                    } else {
+                        dialog.setAttribute("open", "");
+                    }
+
+                    document.body.classList.add("dialog-open");
+
+                    $("[data-close-dialog]", dialog)?.focus();
+                });
+            });
+
+            dialogs.forEach(dialog => {
+                const closeButton = $("[data-close-dialog]", dialog);
+
+                closeButton.addEventListener("click", () => {
+                    if (typeof dialog.close === "function") {
+                        dialog.close();
+                    } else {
+                        dialog.removeAttribute("open");
+
+                        document.body.classList.remove(
+                            "dialog-open"
+                        );
+
+                        dialogOpener?.focus();
+                    }
+                });
+
+                dialog.addEventListener("close", () => {
+                    document.body.classList.remove("dialog-open");
+
+                    dialogOpener?.focus({
+                        preventScroll: true
+                    });
+                });
+
+                dialog.addEventListener("click", event => {
+                    if (event.target !== dialog) return;
+
+                    const rect = dialog.getBoundingClientRect();
+
+                    const outside =
+                        event.clientX < rect.left ||
+                        event.clientX > rect.right ||
+                        event.clientY < rect.top ||
+                        event.clientY > rect.bottom;
+
+                    if (outside) {
+                        dialog.close();
+                    }
+                });
+            });
+
+            /* =====================================
+               GRACEFUL IMAGE FALLBACKS
+            ====================================== */
+
+            const imageFallbacks = {
+                master:
+                    "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=650&h=870&q=80",
+
+                portfolio:
+                    "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=850&h=1060&q=80",
+
+                story:
+                    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
+
+                hero:
+                    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=82"
+            };
+
+            function handleImageError(image) {
+                if (image.dataset.fallbackUsed === "true") {
+                    image.style.opacity = "0";
+                    return;
+                }
+
+                image.dataset.fallbackUsed = "true";
+
+                let fallback = "";
+
+                if (image.closest(".master-picture")) {
+                    fallback = imageFallbacks.master;
+                } else if (image.closest(".work-picture")) {
+                    fallback = imageFallbacks.portfolio;
+                } else if (image.closest(".story-photo")) {
+                    fallback = imageFallbacks.story;
+                } else if (image.closest(".hero-media")) {
+                    fallback = imageFallbacks.hero;
+                }
+
+                if (fallback && image.src !== fallback) {
+                    image.removeAttribute("srcset");
+                    image.src = fallback;
+                } else {
+                    image.style.opacity = "0";
+                }
+            }
+
+            $$("img").forEach(image => {
+                image.addEventListener("error", () => {
+                    handleImageError(image);
+                });
+
+                if (image.complete && image.naturalWidth === 0) {
+                    handleImageError(image);
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
